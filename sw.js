@@ -1,6 +1,6 @@
 /* Shell cache for دفتر المؤسسة. The page itself is fetched fresh so a new
    index.html lands on the next open; everything else falls back to the cache. */
-const CACHE = 'daftar-shell-v2';
+const CACHE = 'daftar-shell-v5';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
