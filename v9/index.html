@@ -5963,6 +5963,214 @@ body {
 .tut-roster-top {
   margin: 22px 0 4px;
 }
+html:root {
+  --tut-radius: 16px;
+  --tut-radius-sm: 10px;
+  --tut-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+body {
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.tut-title,
+h1 {
+  font-size: 27px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.tut-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tut-yellow);
+  opacity: 0.9;
+}
+.tut-summary {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--ds-ink-3);
+}
+.tut-home-hint {
+  margin: 18px 2px 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--tut-line);
+  border-radius: var(--tut-radius-sm);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ds-ink-2);
+  text-align: start;
+}
+.tut-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.tut-card-level,
+.tut-level {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 14px 16px;
+  border: 1px solid var(--tut-line-soft);
+  border-radius: var(--tut-radius);
+  background:
+    linear-gradient(
+      180deg,
+      #2f2f2f 0%,
+      #292929 100%);
+  box-shadow: var(--tut-shadow);
+  color: #ffffff;
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    transform 120ms ease,
+    background 120ms ease;
+}
+.tut-card-level:active,
+.tut-level:active {
+  transform: scale(0.995);
+  background: #333333;
+}
+.tut-card-level:hover,
+.tut-level:hover {
+  border-color: var(--tut-line);
+}
+.tut-card-level-main,
+.tut-level-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.tut-level-name {
+  font-size: 17px;
+  line-height: 25px;
+  font-weight: 700;
+}
+.tut-level-meta {
+  font-size: 12.5px;
+  line-height: 19px;
+  color: var(--ds-ink-3);
+}
+.tut-card-level-go,
+.tut-level-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ds-ink-2);
+}
+.tut-card-level-go .tut-ico {
+  width: 16px;
+  height: 16px;
+}
+.tut-roster-entry {
+  min-height: 76px;
+  border: 1px solid rgba(254, 205, 0, 0.35);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(254, 205, 0, 0.14) 0%,
+      rgba(254, 205, 0, 0.06) 100%);
+  box-shadow: var(--tut-shadow);
+}
+.tut-roster-entry .tut-ico {
+  width: 22px;
+  height: 22px;
+}
+.tut-roster-entry-label {
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.tut-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--tut-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ds-ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tut-mini:hover {
+  background: var(--ds-hover);
+  color: #ffffff;
+}
+.tut-mini .tut-ico {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.tut-mini.tut-danger {
+  border-color: rgba(255, 122, 122, 0.45);
+  color: var(--ds-red);
+  background: var(--ds-danger-wash);
+}
+.tut-mini:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tut-level .tut-level-name {
+  font-size: 16.5px;
+}
+.tut-level {
+  min-height: 68px;
+}
+.tut-empty {
+  margin: 10px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--tut-line);
+  border-radius: var(--tut-radius-sm);
+  color: var(--ds-ink-3);
+  font-size: 13.5px;
+  line-height: 21px;
+  text-align: center;
+}
+.file-group {
+  border-radius: var(--tut-radius);
+}
+.tut-glabel {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.tut-glabel .tut-ico {
+  width: 16px;
+  height: 16px;
+  color: var(--tut-yellow);
+}
+.tut-modtabs {
+  margin: 16px 0 4px;
+  padding: 5px;
+  border: 1px solid var(--tut-line-soft);
+  border-radius: 14px;
+  background: var(--tut-inset);
+}
+.tut-modtabs a {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 </style>
 </head>
@@ -19161,7 +19369,20 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 8h9M17 8h3M4 16h3M11 16h9" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "15", cy: "8", r: "2" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("circle", { cx: "9", cy: "16", r: "2" })
-      ] })
+      ] }),
+      edit: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 20h4l10.5-10.5-4-4L4 16z" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M13.5 5.5l4 4" })
+      ] }),
+      trash: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M4 7h16" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M9.5 7V4.8h5V7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M6.5 7l.9 12.2h9.2L17.5 7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M10.5 10.5v5M13.5 10.5v5" })
+      ] }),
+      chevron: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M14.5 6l-6 6 6 6" }),
+      plus: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_jsx_runtime27.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M12 5v14M5 12h14" }) }),
+      back: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("path", { d: "M15 5l-7 7 7 7" })
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
       "svg",
@@ -19215,6 +19436,21 @@ ${tableHtml(data2)}
     const store2 = useLevelStore();
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(StoreContext.Provider, { value: store2, children });
   }
+  function MiniAction({ icon, label, danger, disabled, onClick }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+      "button",
+      {
+        type: "button",
+        className: `tut-mini${danger ? " tut-danger" : ""}`,
+        disabled,
+        onClick,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: icon }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: label })
+        ]
+      }
+    );
+  }
   function AppBar({ backTo, kicker, title, fact }) {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       backTo ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-bar", children: [
@@ -19238,8 +19474,22 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-roster-entry-label", children: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-go", "aria-hidden": "true", children: "\u2039" })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-home-hint", children: "\u0627\u0644\u0645\u0631\u062C\u0648 \u0627\u0644\u062F\u062E\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0644\u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0646\u0642\u0637 \u0623\u0648 \u0627\u0644\u0623\u062E\u0637\u0627\u0621 \u0623\u0648 \u0627\u0644\u063A\u064A\u0627\u0628" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, count: (store2.subjects[level.id] || []).length, to: "/level", onOpen: () => choose(level.id) }, level.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-home-hint", children: "\u0627\u0644\u0645\u0631\u062C\u0648 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0648 \u0627\u0644\u0645\u0627\u062F\u0629 \u0644\u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0646\u0642\u0637 \u0623\u0648 \u0627\u0644\u0623\u062E\u0637\u0627\u0621 \u0623\u0648 \u0627\u0644\u063A\u064A\u0627\u0628" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => {
+        const list = store2.subjects[level.id] || [];
+        const students = list.reduce((sum, item) => sum + (store2.data[`${level.id}/${item.id}`] || EMPTY_LEVEL).n.length, 0);
+        return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          LevelRow,
+          {
+            level,
+            subjectCount: list.length,
+            studentCount: students,
+            to: "/level",
+            onOpen: () => choose(level.id)
+          },
+          level.id
+        );
+      }) }),
       store2.remembered ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-foot tut-forget", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirmForget ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
@@ -19252,14 +19502,15 @@ ${tableHtml(data2)}
       ] }) : null
     ] });
   }
-  function LevelRow({ level, count, to, onOpen }) {
-    const meta = count > 0 ? `${count} ${count === 1 ? "\u0645\u0627\u062F\u0629" : "\u0645\u0648\u0627\u062F"}` : "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F";
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to, className: "tut-level", onClick: onOpen, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-level-main", children: [
+  function LevelRow({ level, subjectCount, studentCount, to, onOpen }) {
+    const subjects = subjectCount === 0 ? "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F" : subjectCount === 1 ? "\u0645\u0627\u062F\u0629 \u0648\u0627\u062D\u062F\u0629" : subjectCount === 2 ? "\u0645\u0627\u062F\u062A\u0627\u0646" : `${subjectCount} \u0645\u0648\u0627\u062F`;
+    const meta = subjectCount === 0 ? "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F \xB7 \u0623\u0636\u0641 \u0627\u0644\u0645\u0627\u062F\u0629 \u0627\u0644\u0623\u0648\u0644\u0649" : `${subjects} \xB7 ${studentsLabel(studentCount)}`;
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to, className: "tut-card-level", onClick: onOpen, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-card-level-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-name", children: level.name }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-meta", children: meta })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-go", "aria-hidden": "true", children: "\u2039" })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-card-level-go", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "chevron" }) })
     ] });
   }
   function AbsenceScreen({ level, subject }) {
@@ -19483,7 +19734,7 @@ ${tableHtml(data2)}
                 },
                 option
               )) }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
                 "button",
                 {
                   type: "button",
@@ -19491,7 +19742,10 @@ ${tableHtml(data2)}
                   "aria-label": `\u062D\u0630\u0641 ${examLabel(exam)}`,
                   disabled: exams.length <= MIN_EXAMS,
                   onClick: () => setRemoving(removing === exam ? null : exam),
-                  children: "\u062D\u0630\u0641"
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "trash" }),
+                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u062D\u0630\u0641" })
+                  ]
                 }
               )
             ] }),
@@ -19501,8 +19755,8 @@ ${tableHtml(data2)}
                 examLabel(exam),
                 " \u064A\u0632\u064A\u0644 \u0646\u0642\u0637\u062A\u0647 \u0645\u0646 \u0643\u0644 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630."
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => removeExamAt(exam), children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setRemoving(null), children: "\u0625\u0644\u063A\u0627\u0621" })
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641", danger: true, onClick: () => removeExamAt(exam) }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u0625\u0644\u063A\u0627\u0621", onClick: () => setRemoving(null) })
             ] }) : null
           ] }, exam)) }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-actions", children: [
@@ -19806,9 +20060,9 @@ ${tableHtml(data2)}
           setNameDraft(name);
         }, children: name }),
         confirmRemove === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-roster-confirm", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini tut-danger", onClick: () => removeAt(index), children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(null), children: "\u0625\u0644\u063A\u0627\u0621" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(index), children: "\u062D\u0630\u0641" })
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641", danger: true, onClick: () => removeAt(index) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u0625\u0644\u063A\u0627\u0621", onClick: () => setConfirmRemove(null) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062D\u0630\u0641", onClick: () => setConfirmRemove(index) })
       ] }, `${index}-${name}`)) }),
       confirmRemove !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Zo, { children: [
         "\u062D\u0630\u0641 ",
@@ -19871,17 +20125,17 @@ ${tableHtml(data2)}
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "edit", label: "\u062A\u0639\u062F\u064A\u0644", onClick: () => {
           setRenaming(subject.id);
           setNameDraft(subject.name);
-        }, children: "\u062A\u0639\u062F\u064A\u0644" }),
+        } }),
         confirmRemove === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-roster-confirm", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini tut-danger", onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641", danger: true, onClick: () => {
             void store2.removeSubject(level.id, subject.id);
             setConfirmRemove(null);
-          }, children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(null), children: "\u0625\u0644\u063A\u0627\u0621" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(subject.id), children: "\u062D\u0630\u0641" })
+          } }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u0625\u0644\u063A\u0627\u0621", onClick: () => setConfirmRemove(null) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062D\u0630\u0641", onClick: () => setConfirmRemove(subject.id) })
       ] }) }, subject.id)) }),
       confirmRemove ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u062D\u0630\u0641 \u0627\u0644\u0645\u0627\u062F\u0629 \u064A\u0632\u064A\u0644 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627 \u0648\u0646\u0642\u0637\u0647\u0645 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
@@ -19926,16 +20180,21 @@ ${tableHtml(data2)}
     const { choose } = useNav();
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-        LevelRow,
-        {
-          level,
-          count: (store2.subjects[level.id] || []).length,
-          to: "/roster/level",
-          onOpen: () => choose(level.id)
-        },
-        level.id
-      )) })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => {
+        const list = store2.subjects[level.id] || [];
+        const students = list.reduce((sum, item) => sum + (store2.data[`${level.id}/${item.id}`] || EMPTY_LEVEL).n.length, 0);
+        return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          LevelRow,
+          {
+            level,
+            subjectCount: list.length,
+            studentCount: students,
+            to: "/roster/level",
+            onOpen: () => choose(level.id)
+          },
+          level.id
+        );
+      }) })
     ] });
   }
   function SubjectGate({ kind }) {
