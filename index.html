@@ -5839,6 +5839,67 @@ body {
     padding: 0 !important;
   }
 }
+.tut-modtabs {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0 2px;
+  padding: 4px;
+  border: 1px solid var(--tut-line);
+  border-radius: 12px;
+  background: var(--tut-inset);
+}
+.tut-modtabs a {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 9px;
+  color: var(--ds-ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tut-modtabs a[aria-current=page] {
+  background: var(--tut-yellow);
+  color: var(--tut-on-yellow);
+}
+.tut-roster-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--tut-line-soft);
+  flex-wrap: wrap;
+}
+.tut-roster-row:last-child {
+  border-bottom: 0;
+}
+.tut-roster-name {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: start;
+  cursor: text;
+}
+.tut-roster-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+.tut-roster-confirm {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 </style>
 </head>
@@ -18977,9 +19038,19 @@ ${tableHtml(data2)}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-go", "aria-hidden": "true", children: "\u2039" })
     ] });
   }
-  function NamesEditor({ level, data: data2, commit, onDone }) {
+  function LevelModules({ level, current }) {
+    const tabs = [
+      { kind: "absences", to: `/absences/${level.id}`, label: "\u0627\u0644\u063A\u064A\u0627\u0628" },
+      { kind: "marks", to: `/marks/${level.id}`, label: "\u0627\u0644\u0646\u0642\u0637" },
+      { kind: "mistakes", to: `/mistakes/${level.id}`, label: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621" }
+    ];
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("nav", { className: "tut-modtabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", children: tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NavLink, { to: tab.to, className: tab.kind === current ? "is-on" : void 0, children: tab.label }, tab.kind)) });
+  }
+  function RosterSection({ level, data: data2, commit }) {
     const [draft, setDraft] = import_react30.default.useState("");
-    const [removed, setRemoved] = import_react30.default.useState(null);
+    const [editing, setEditing] = import_react30.default.useState(null);
+    const [nameDraft, setNameDraft] = import_react30.default.useState("");
+    const [confirmRemove, setConfirmRemove] = import_react30.default.useState(null);
     const addNames = () => {
       const parts = draft.split(/[\n,،;]+/).map((part) => part.trim()).filter(Boolean);
       if (parts.length === 0) return;
@@ -18993,18 +19064,17 @@ ${tableHtml(data2)}
         mx: data2.mx
       });
       setDraft("");
-      setRemoved(null);
+    };
+    const rename = (index, value) => {
+      setEditing(null);
+      const next = value.trim();
+      if (!next || next === data2.n[index]) return;
+      const n = data2.n.slice();
+      n[index] = next;
+      commit({ ...data2, n });
     };
     const removeAt = (index) => {
-      setRemoved({
-        index,
-        id: data2.id[index],
-        name: data2.n[index],
-        absent: data2.a[index],
-        mistakes: data2.m[index],
-        notMemorised: data2.h[index],
-        marks: data2.e[index] ? data2.e[index].slice() : []
-      });
+      setConfirmRemove(null);
       commit({
         id: data2.id.filter((_2, at3) => at3 !== index),
         n: data2.n.filter((_2, at3) => at3 !== index),
@@ -19015,72 +19085,65 @@ ${tableHtml(data2)}
         mx: data2.mx
       });
     };
-    const undoRemove = () => {
-      if (!removed) return;
-      const at3 = Math.min(removed.index, data2.n.length);
-      commit({
-        id: [...data2.id.slice(0, at3), removed.id, ...data2.id.slice(at3)],
-        n: [...data2.n.slice(0, at3), removed.name, ...data2.n.slice(at3)],
-        a: [...data2.a.slice(0, at3), removed.absent, ...data2.a.slice(at3)],
-        m: [...data2.m.slice(0, at3), removed.mistakes, ...data2.m.slice(at3)],
-        h: [...data2.h.slice(0, at3), removed.notMemorised, ...data2.h.slice(at3)],
-        e: [...data2.e.slice(0, at3), removed.marks, ...data2.e.slice(at3)],
-        mx: data2.mx
-      });
-      setRemoved(null);
-    };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u0623\u0633\u0645\u0627\u0621", title: level.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0625\u0636\u0627\u0641\u0629", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-            "textarea",
-            {
-              className: "file-field tut-textarea",
-              rows: 3,
-              value: draft,
-              placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u0645 \u0647\u0646\u0627",
-              onChange: (event) => setDraft(event.target.value),
-              onKeyDown: (event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  addNames();
-                }
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0625\u0636\u0627\u0641\u0629 \u062A\u0644\u0645\u064A\u0630" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "textarea",
+          {
+            className: "file-field tut-textarea",
+            rows: 2,
+            value: draft,
+            placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u0645 \u0647\u0646\u0627",
+            onChange: (event) => setDraft(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                addNames();
               }
             }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: addNames, children: "\u0625\u0636\u0627\u0641\u0629" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0648\u0627\u0636\u063A\u0637 Enter\u060C \u0623\u0648 \u0627\u0644\u0635\u0642 \u0642\u0627\u0626\u0645\u0629 \u0623\u0633\u0645\u0627\u0621 \u0643\u0627\u0645\u0644\u0629: \u0643\u0644 \u0627\u0633\u0645 \u0641\u064A \u0633\u0637\u0631 \u0623\u0648 \u0628\u064A\u0646\u0647\u0627 \u0641\u0627\u0635\u0644\u0629." })
+          }
+        )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: `\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 (${data2.n.length})`, heading: true, children: [
-        removed ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-undo", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
-            "\u062D\u064F\u0630\u0641: ",
-            removed.name
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: undoRemove, children: "\u062A\u0631\u0627\u062C\u0639" })
-        ] }) : null,
-        data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-empty", children: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0636\u063A\u0637 \u0625\u0636\u0627\u0641\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-names", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-nrow", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-nrow-name", children: name }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => removeAt(index), children: "\u062D\u0630\u0641" })
-        ] }, `${index}-${name}`)) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-primary", onClick: onDone, children: "\u0625\u0646\u0647\u0627\u0621 \u0627\u0644\u062A\u062D\u0631\u064A\u0631" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: addNames, children: "\u0625\u0636\u0627\u0641\u0629" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0633\u0645 \u0648\u0627\u062D\u062F \u0623\u0648 \u0642\u0627\u0626\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: \u0643\u0644 \u0627\u0633\u0645 \u0641\u064A \u0633\u0637\u0631 \u0623\u0648 \u0628\u064A\u0646\u0647\u0627 \u0641\u0627\u0635\u0644\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0627\u0633\u0645 \u0644\u062A\u0639\u062F\u064A\u0644\u0647." }),
+      data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-empty", children: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0636\u063A\u0637 \u0625\u0636\u0627\u0641\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-names", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-roster-row", children: [
+        editing === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "input",
+          {
+            className: "file-field tut-roster-input",
+            value: nameDraft,
+            autoFocus: true,
+            onChange: (event) => setNameDraft(event.target.value),
+            onBlur: () => rename(index, nameDraft),
+            onKeyDown: (event) => {
+              if (event.key === "Enter") rename(index, nameDraft);
+              if (event.key === "Escape") setEditing(null);
+            }
+          }
+        ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-roster-name", onClick: () => {
+          setEditing(index);
+          setNameDraft(name);
+        }, children: name }),
+        confirmRemove === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-roster-confirm", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini tut-danger", onClick: () => removeAt(index), children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(null), children: "\u0625\u0644\u063A\u0627\u0621" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(index), children: "\u062D\u0630\u0641" })
+      ] }, `${index}-${name}`)) }),
+      confirmRemove !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Zo, { children: [
+        "\u062D\u0630\u0641 ",
+        data2.n[confirmRemove],
+        " \u064A\u0632\u064A\u0644 \u0627\u0633\u0645\u0647 \u0648\u0646\u0642\u0637\u0647 \u0648\u063A\u064A\u0627\u0628\u0647 \u0648\u0623\u062E\u0637\u0627\u0621\u0647 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649."
+      ] }) : null
     ] });
   }
   function AbsenceScreen({ level }) {
     const store2 = useStore();
     const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
-    const [editing, setEditing] = import_react30.default.useState(false);
     const [confirm, setConfirm] = import_react30.default.useState(false);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const absent = absentCount(data2);
     const commit = (next) => store2.set(level.id, next);
-    if (editing) {
-      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NamesEditor, { level, data: data2, commit, onDone: () => setEditing(false) });
-    }
     const toggle = (index) => {
       const a = data2.a.slice();
       a[index] = a[index] ? 0 : 1;
@@ -19088,6 +19151,7 @@ ${tableHtml(data2)}
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u063A\u064A\u0627\u0628", title: level.name, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "absences" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         " \xB7 ",
@@ -19095,7 +19159,7 @@ ${tableHtml(data2)}
       ] }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u062D\u0635\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setEditing(true), children: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0623\u0633\u0645\u0627\u0621" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: `/absences/${level.id}/list`, children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-arows", children: data2.n.map((name, index) => {
@@ -19116,17 +19180,15 @@ ${tableHtml(data2)}
           );
         }) })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterSection, { level, data: data2, commit }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-actions", children: [
-          confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
-              commit({ ...data2, a: data2.n.map(() => 0) });
-              setConfirm(false);
-            }, children: "\u062A\u0623\u0643\u064A\u062F: \u062A\u0635\u0641\u064A\u0631 \u0627\u0644\u063A\u064A\u0627\u0628" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(false), children: "\u0625\u0644\u063A\u0627\u0621" })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(true), children: "\u062C\u0644\u0633\u0629 \u062C\u062F\u064A\u062F\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setEditing(true), children: "\u062A\u062D\u0631\u064A\u0631 \u0627\u0644\u0623\u0633\u0645\u0627\u0621" })
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
+            commit({ ...data2, a: data2.n.map(() => 0) });
+            setConfirm(false);
+          }, children: "\u062A\u0623\u0643\u064A\u062F: \u062A\u0635\u0641\u064A\u0631 \u0627\u0644\u063A\u064A\u0627\u0628" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(false), children: "\u0625\u0644\u063A\u0627\u0621" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(true), children: "\u062C\u0644\u0633\u0629 \u062C\u062F\u064A\u062F\u0629" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: confirm ? "\u062A\u064F\u0635\u0641\u064E\u0651\u0631 \u0627\u0644\u063A\u064A\u0627\u0628\u0627\u062A \u0641\u0642\u0637\u060C \u0648\u062A\u0628\u0642\u0649 \u0627\u0644\u0623\u0633\u0645\u0627\u0621." : "\u062C\u0644\u0633\u0629 \u062C\u062F\u064A\u062F\u0629 \u062A\u064F\u0635\u0641\u0651\u0631 \u063A\u064A\u0627\u0628 \u0647\u0630\u0647 \u0627\u0644\u062D\u0635\u0629." })
       ] })
     ] });
@@ -19134,14 +19196,10 @@ ${tableHtml(data2)}
   function MistakesScreen({ level }) {
     const store2 = useStore();
     const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
-    const [editing, setEditing] = import_react30.default.useState(false);
     const [confirm, setConfirm] = import_react30.default.useState(false);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const flagged = mistakesRanked(data2).length;
     const commit = (next) => store2.set(level.id, next);
-    if (editing) {
-      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NamesEditor, { level, data: data2, commit, onDone: () => setEditing(false) });
-    }
     const step = (index, delta) => {
       const m = data2.m.slice();
       const next = (m[index] ?? 0) + delta;
@@ -19157,6 +19215,7 @@ ${tableHtml(data2)}
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/mistakes", kicker: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621", title: level.name, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "mistakes" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         flagged > 0 ? ` \xB7 ${flagged} \u0644\u062F\u064A\u0647\u0645 \u0623\u062E\u0637\u0627\u0621 \xB7 ${mistakesLabel(mistakesTotal(data2))}` : " \xB7 \u0644\u0627 \u0623\u062E\u0637\u0627\u0621",
@@ -19164,7 +19223,7 @@ ${tableHtml(data2)}
       ] }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u062D\u0635\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setEditing(true), children: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0623\u0633\u0645\u0627\u0621" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: `/mistakes/${level.id}/list`, children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-mrows", children: data2.n.map((name, index) => {
@@ -19212,17 +19271,15 @@ ${tableHtml(data2)}
           ] }, `${index}-${name}`);
         }) })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterSection, { level, data: data2, commit }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-actions", children: [
-          confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
-              commit({ ...data2, m: data2.n.map(() => 0), h: data2.n.map(() => 0) });
-              setConfirm(false);
-            }, children: "\u062A\u0623\u0643\u064A\u062F: \u062A\u0635\u0641\u064A\u0631 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(false), children: "\u0625\u0644\u063A\u0627\u0621" })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(true), children: "\u062C\u0644\u0633\u0629 \u062C\u062F\u064A\u062F\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setEditing(true), children: "\u062A\u062D\u0631\u064A\u0631 \u0627\u0644\u0623\u0633\u0645\u0627\u0621" })
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
+            commit({ ...data2, m: data2.n.map(() => 0), h: data2.n.map(() => 0) });
+            setConfirm(false);
+          }, children: "\u062A\u0623\u0643\u064A\u062F: \u062A\u0635\u0641\u064A\u0631 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(false), children: "\u0625\u0644\u063A\u0627\u0621" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(true), children: "\u062C\u0644\u0633\u0629 \u062C\u062F\u064A\u062F\u0629" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: confirm ? "\u062A\u064F\u0635\u0641\u064E\u0651\u0631 \u0627\u0644\u0623\u062E\u0637\u0627\u0621 \u0648\u0639\u0644\u0627\u0645\u0627\u062A \u0644\u0645 \u064A\u062D\u0641\u0638\u060C \u0648\u062A\u0628\u0642\u0649 \u0627\u0644\u0623\u0633\u0645\u0627\u0621." : "\u062C\u0644\u0633\u0629 \u062C\u062F\u064A\u062F\u0629 \u062A\u064F\u0635\u0641\u0651\u0631 \u0623\u062E\u0637\u0627\u0621 \u0647\u0630\u0647 \u0627\u0644\u062D\u0635\u0629 \u0648\u0639\u0644\u0627\u0645\u0627\u062A \u0644\u0645 \u064A\u062D\u0641\u0638." })
       ] })
     ] });
@@ -19230,16 +19287,12 @@ ${tableHtml(data2)}
   function MarksScreen({ level }) {
     const store2 = useStore();
     const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
-    const [editing, setEditing] = import_react30.default.useState(false);
     const [confirmRemove, setConfirmRemove] = import_react30.default.useState(false);
     const [removing, setRemoving] = import_react30.default.useState(null);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const marked = markedStudents(data2);
     const commit = (next) => store2.set(level.id, next);
     const exams = data2.mx;
-    if (editing) {
-      return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NamesEditor, { level, data: data2, commit, onDone: () => setEditing(false) });
-    }
     const setMark = (index, exam, value) => {
       const e2 = data2.e.map((row, at3) => at3 === index ? row.map((mark, slot) => slot === exam ? value : mark) : row);
       commit({ ...data2, e: e2 });
@@ -19275,6 +19328,7 @@ ${tableHtml(data2)}
     const lastHasMarks = data2.e.some((row) => (row[lastExam] ?? -1) >= 0);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/marks", kicker: "\u0627\u0644\u0646\u0642\u0637", title: level.name, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "marks" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         " \xB7 ",
@@ -19282,7 +19336,7 @@ ${tableHtml(data2)}
       ] }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0646\u0642\u0637", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629." }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setEditing(true), children: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0623\u0633\u0645\u0627\u0621" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A", heading: true, children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-exams", children: exams.map((max, exam) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-exam", children: [
@@ -19374,8 +19428,9 @@ ${tableHtml(data2)}
           }) })
         ] }, `${index}-${name}`)) })
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629", heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterSection, { level, data: data2, commit }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setEditing(true), children: "\u062A\u062D\u0631\u064A\u0631 \u0627\u0644\u0623\u0633\u0645\u0627\u0621" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0646\u0642\u0637 \u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u062D\u062A\u0649 \u062A\u063A\u064A\u0651\u0631\u0647\u0627." })
       ] })
     ] });
