@@ -5580,20 +5580,30 @@ body {
 }
 .tut-exam {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   padding: 10px 0;
   border-bottom: 1px solid var(--tut-line-soft);
 }
 .tut-exam-tools {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.tut-exam-btns {
+  display: flex;
   align-items: center;
   gap: 8px;
 }
 .tut-exam-del {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
   min-height: 34px;
   padding: 0 10px;
   border: 1px solid var(--tut-line);
@@ -5603,6 +5613,10 @@ body {
   font-family: inherit;
   font-size: 12px;
   cursor: pointer;
+}
+.tut-exam-del svg {
+  display: block;
+  flex: 0 0 auto;
 }
 .tut-exam-del:hover {
   background: var(--ds-hover);
@@ -19127,7 +19141,7 @@ ${tableHtml(data2)}
         const students = v2 && v2.students && v2.students[level.id] && v2.students[level.id][subject.id] || {};
         const marks = v2 && v2.marks && v2.marks[level.id] && v2.marks[level.id][subject.id] || {};
         const saved = v2 && v2.exams && v2.exams[level.id] ? v2.exams[level.id][subject.id] : void 0;
-        const mx = Array.isArray(saved) && saved.length >= 3 ? saved.slice(0, 12).map((value) => Number(value) > 0 ? Number(value) : 20) : [20, 20, 20];
+        const mx = Array.isArray(saved) && saved.length >= 1 ? saved.slice(0, 12).map((value) => Number(value) > 0 ? Number(value) : 20) : [20, 20, 20];
         const next = { id: [], n: [], a: [], m: [], h: [], e: [], mx };
         Object.keys(students).sort().forEach((sid) => {
           const student = students[sid] || {};
@@ -19248,6 +19262,20 @@ ${tableHtml(data2)}
         return merged;
       });
     }, []);
+    const archiveExam = React13.useCallback(async (key, record) => {
+      if (record.entries.length === 0) return true;
+      const at3 = Date.now();
+      try {
+        await call(`${V2}/archive/marks/${key}/${record.exam}/${at3}`, "PUT", {
+          at: new Date(at3).toISOString(),
+          ...record
+        });
+        return true;
+      } catch {
+        setMessage(OFFLINE);
+        return false;
+      }
+    }, []);
     const addSubject = React13.useCallback(async (levelId, name) => {
       const clean = name.trim();
       if (!clean) return null;
@@ -19318,7 +19346,7 @@ ${tableHtml(data2)}
       setUnlocked(false);
       setChecking(false);
     }, []);
-    return { data: data2, subjects, ready, message, unlocked, checking, expired, remembered, unlock, forget, set, addSubject, renameSubject, removeSubject };
+    return { data: data2, subjects, ready, message, unlocked, checking, expired, remembered, unlock, forget, set, archiveExam, addSubject, renameSubject, removeSubject };
   }
 
   // src/App.tsx
@@ -19666,6 +19694,7 @@ ${tableHtml(data2)}
     const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const [confirmRemove, setConfirmRemove] = import_react30.default.useState(false);
     const [removing, setRemoving] = import_react30.default.useState(null);
+    const [resetting, setResetting] = import_react30.default.useState(null);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const marked = markedStudents(data2);
     const commit = (next) => store2.set(key, next);
@@ -19685,6 +19714,19 @@ ${tableHtml(data2)}
       if (exams.length >= MAX_EXAMS) return;
       commit({ ...data2, mx: [...exams, 20], e: data2.e.map((row) => [...row, -1]) });
       setConfirmRemove(false);
+    };
+    const resetExamAt = async (exam) => {
+      const entries = data2.n.map((name, index) => ({ sid: data2.id[index], name, mark: data2.e[index] ? data2.e[index][exam] : -1 })).filter((row) => row.mark >= 0);
+      const ok = await store2.archiveExam(key, {
+        level: level.name,
+        subject: subject.name,
+        exam: exam + 1,
+        max: exams[exam],
+        entries
+      });
+      if (!ok) return;
+      commit({ ...data2, e: data2.e.map((row) => row.map((value, slot) => slot === exam ? -1 : value)) });
+      setResetting(null);
     };
     const removeExamAt = (exam) => {
       if (exams.length <= MIN_EXAMS) return;
@@ -19734,21 +19776,45 @@ ${tableHtml(data2)}
                 },
                 option
               )) }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
-                "button",
-                {
-                  type: "button",
-                  className: "tut-exam-del",
-                  "aria-label": `\u062D\u0630\u0641 ${examLabel(exam)}`,
-                  disabled: exams.length <= MIN_EXAMS,
-                  onClick: () => setRemoving(removing === exam ? null : exam),
-                  children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "trash" }),
-                    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u062D\u0630\u0641" })
-                  ]
-                }
-              )
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-exam-btns", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "tut-exam-del",
+                    "aria-label": `\u062A\u0635\u0641\u064A\u0631 \u0646\u0642\u0627\u0637 ${examLabel(exam)}`,
+                    onClick: () => setResetting(resetting === exam ? null : exam),
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "back" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u062A\u0635\u0641\u064A\u0631 \u0627\u0644\u0646\u0642\u0627\u0637" })
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "tut-exam-del",
+                    "aria-label": `\u062D\u0630\u0641 ${examLabel(exam)}`,
+                    disabled: exams.length <= MIN_EXAMS,
+                    onClick: () => setRemoving(removing === exam ? null : exam),
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "trash" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { children: "\u062D\u0630\u0641" })
+                    ]
+                  }
+                )
+              ] })
             ] }),
+            resetting === exam ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-exam-confirm", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+                "\u062A\u0635\u0641\u064A\u0631 \u0646\u0642\u0627\u0637 ",
+                examLabel(exam),
+                " \u064A\u062D\u0630\u0641 \u0646\u0642\u0637 \u0647\u0630\u0627 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0641\u0642\u0637 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0645\u0627\u062F\u0629\u060C \u0648\u064A\u064F\u062D\u0641\u0638 \u0646\u0633\u062E \u0645\u0646\u0647\u0627 \u0641\u064A \u0627\u0644\u0623\u0631\u0634\u064A\u0641."
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062A\u0635\u0641\u064A\u0631", danger: true, onClick: () => void resetExamAt(exam) }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u0625\u0644\u063A\u0627\u0621", onClick: () => setResetting(null) })
+            ] }) : null,
             removing === exam ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-exam-confirm", children: [
               /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
                 "\u062D\u0630\u0641 ",
