@@ -5931,6 +5931,35 @@ body {
 .tut-glabel .tut-ico {
   margin-inline-end: 0;
 }
+.tut-roster-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1px solid var(--tut-line);
+  border-radius: 14px;
+  background: var(--tut-card);
+  color: #ffffff;
+  text-decoration: none;
+}
+.tut-roster-entry .tut-ico {
+  width: 20px;
+  height: 20px;
+  color: var(--tut-yellow);
+}
+.tut-roster-entry-label {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+.tut-home-hint {
+  margin: 18px 0 6px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--ds-ink-2);
+  text-align: center;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 </style>
 </head>
@@ -19085,29 +19114,20 @@ ${tableHtml(data2)}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title, fact, factKnown: Boolean(fact) })
     ] });
   }
-  var MENU_PATH = { absences: "/", mistakes: "/mistakes", marks: "/marks" };
-  function Menu({ kind }) {
+  function Menu() {
     const store2 = useStore();
     const [confirmForget, setConfirmForget] = import_react30.default.useState(false);
     const when = dateLabel(/* @__PURE__ */ new Date());
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-brand", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "tut-logo", src: logo_default, alt: "\u0634\u0639\u0627\u0631 \u0645\u0624\u0633\u0633\u0629 \u0625\u0628\u0631\u0627\u0647\u064A\u0645 \u062A\u0627\u0644\u0763\u0648\u062A \u0644\u0644\u062F\u0639\u0645 \u0648\u0627\u0644\u062A\u0642\u0648\u064A\u0629" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Fo, { title: "\u062F\u0641\u062A\u0631 \u0627\u0644\u0645\u0624\u0633\u0633\u0629", fact: when, factKnown: true, intro: INSTITUTION }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("nav", { className: "tut-tabs", "aria-label": "\u0627\u0644\u0623\u0642\u0633\u0627\u0645", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavLink, { to: "/", end: true, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "absences" }),
-          "\u0627\u0644\u063A\u064A\u0627\u0628"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavLink, { to: "/mistakes", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "mistakes" }),
-          "\u0627\u0644\u0623\u062E\u0637\u0627\u0621"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavLink, { to: "/marks", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "marks" }),
-          "\u0627\u0644\u0646\u0642\u0637"
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, data: store2.data[level.id], kind }, level.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-home-hint", children: "\u0627\u0644\u0645\u0631\u062C\u0648 \u0627\u0644\u062F\u062E\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0644\u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0646\u0642\u0637 \u0623\u0648 \u0627\u0644\u0623\u062E\u0637\u0627\u0621 \u0623\u0648 \u0627\u0644\u063A\u064A\u0627\u0628" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, data: store2.data[level.id], to: `/absences/${level.id}`, meta: "students" }, level.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { className: "tut-roster-entry", to: "/roster", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-roster-entry-label", children: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-go", "aria-hidden": "true", children: "\u2039" })
+      ] }) }),
       store2.remembered ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-foot tut-forget", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirmForget ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
@@ -19120,20 +19140,10 @@ ${tableHtml(data2)}
       ] }) : null
     ] });
   }
-  function LevelRow({ level, data: data2, kind }) {
+  function LevelRow({ level, data: data2, to, meta: mode }) {
     const students = data2.n.length;
-    let meta = "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F";
-    if (students > 0 && kind === "absences") {
-      const absent = absentCount(data2);
-      meta = absent > 0 ? `${studentsLabel(students)} \xB7 ${absentLabel(absent)}` : studentsLabel(students);
-    } else if (students > 0 && kind === "mistakes") {
-      const flagged = mistakesRanked(data2).length + notMemorisedNames(data2).length;
-      meta = flagged > 0 ? `${studentsLabel(students)} \xB7 ${flagged} \u0644\u062F\u064A\u0647\u0645 \u0623\u062E\u0637\u0627\u0621` : studentsLabel(students);
-    } else if (students > 0) {
-      const marked = markedStudents(data2);
-      meta = marked > 0 ? `${studentsLabel(students)} \xB7 ${marked} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637` : studentsLabel(students);
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: `/${kind}/${level.id}`, className: "tut-level", children: [
+    const meta = students > 0 ? studentsLabel(students) : "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F";
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to, className: "tut-level", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-level-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-name", children: level.name }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-meta", children: meta })
@@ -19145,8 +19155,7 @@ ${tableHtml(data2)}
     const tabs = [
       { kind: "absences", to: `/absences/${level.id}`, label: "\u0627\u0644\u063A\u064A\u0627\u0628" },
       { kind: "marks", to: `/marks/${level.id}`, label: "\u0627\u0644\u0646\u0642\u0637" },
-      { kind: "mistakes", to: `/mistakes/${level.id}`, label: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621" },
-      { kind: "roster", to: `/roster/${level.id}`, label: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630" }
+      { kind: "mistakes", to: `/mistakes/${level.id}`, label: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621" }
     ];
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("nav", { className: "tut-modtabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", children: tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavLink, { to: tab.to, className: tab.kind === current ? "is-on" : void 0, children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: tab.kind }),
@@ -19570,7 +19579,7 @@ ${tableHtml(data2)}
     const kicker = kind === "absences" ? "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628" : kind === "mistakes" ? "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" : "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637";
     const summary = kind === "absences" ? absentLabel(absentCount(data2)) : kind === "mistakes" ? `${mistakesRanked(data2).length + notMemorisedNames(data2).length} \u062A\u0644\u0627\u0645\u064A\u0630 \xB7 ${mistakesLabel(mistakesTotal(data2))}${notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : ""}` : `${markedStudents(data2)} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637`;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: MENU_PATH[kind], kicker, title: level.name, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: `/${kind}/${level.id}`, kicker, title: level.name, fact: when }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0644\u0627\u0626\u062D\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0627\u0644\u0623\u0633\u0645\u0627\u0621 \u0623\u0648\u0644\u064B\u0627\u060C \u062B\u0645 \u0639\u064F\u062F \u0625\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062D\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-secondary", to: backTo, children: "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u062C\u0644\u0633\u0629" }) })
@@ -19717,13 +19726,19 @@ ${tableHtml(data2)}
       ] })
     ] });
   }
+  function RosterIndex() {
+    const store2 = useStore();
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, data: store2.data[level.id] ?? EMPTY_LEVEL, to: `/roster/${level.id}` }, level.id)) })
+    ] });
+  }
   function RosterScreen({ level }) {
     const store2 = useStore();
     const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
     const commit = (next) => store2.set(level.id, next);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: level.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "roster" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/roster", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: level.name }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
         "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629"
@@ -19733,9 +19748,8 @@ ${tableHtml(data2)}
   function Screens() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Routes, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/export", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ExportScreen, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Menu, { kind: "absences" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/mistakes", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Menu, { kind: "mistakes" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/marks", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Menu, { kind: "marks" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Menu, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/roster", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterIndex, {}) }),
       LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/absences/${level.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AbsenceScreen, { level }) }, `a-${level.id}`)),
       LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/absences/${level.id}/list`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListScreen, { level, kind: "absences" }) }, `al-${level.id}`)),
       LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/mistakes/${level.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MistakesScreen, { level }) }, `m-${level.id}`)),
@@ -19839,7 +19853,18 @@ react-router/dist/development/index.mjs:
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (registration) {
+      registration.update().catch(function () {});
+    }).catch(function () {});
+  });
 }
 </script>
 </body>
