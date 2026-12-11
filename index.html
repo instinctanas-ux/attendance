@@ -5720,6 +5720,42 @@ body {
   text-align: center;
   letter-spacing: 0.06em;
 }
+.tut-remember {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--tut-line);
+  border-radius: 12px;
+  background: var(--tut-card);
+  text-align: start;
+  cursor: pointer;
+}
+.tut-remember input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--tut-yellow);
+  flex: none;
+}
+.tut-remember span {
+  display: block;
+}
+.tut-remember-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.tut-remember-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ds-ink-3);
+}
 .tut-gate-error {
   margin: 0;
   font-size: 13px;
@@ -18669,7 +18705,14 @@ ${tableHtml(data2)}
     }
   }
   var token = null;
-  async function signInWithCode(code) {
+  var held = null;
+  function dropSaved() {
+    try {
+      window.localStorage.removeItem(SESSION_KEY);
+    } catch {
+    }
+  }
+  async function signInWithCode(code, remember) {
     const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -18679,21 +18722,37 @@ ${tableHtml(data2)}
     const body = await res.json();
     if (!body.idToken || !body.refreshToken) throw new Error("sign-in");
     token = body.idToken;
-    store(SESSION_KEY, body.refreshToken);
+    held = body.refreshToken;
+    if (remember) store(SESSION_KEY, body.refreshToken);
+    else dropSaved();
   }
   async function renew() {
-    const saved = store(SESSION_KEY);
+    const saved = held || store(SESSION_KEY);
     if (!saved) return false;
-    const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${API_KEY}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(saved)}`
-    });
-    if (!res.ok) return false;
+    let res;
+    try {
+      res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${API_KEY}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(saved)}`
+      });
+    } catch {
+      return false;
+    }
+    if (!res.ok) {
+      held = null;
+      dropSaved();
+      return false;
+    }
     const body = await res.json();
-    if (!body.id_token) return false;
+    if (!body.id_token) {
+      held = null;
+      dropSaved();
+      return false;
+    }
     token = body.id_token;
-    if (body.refresh_token) store(SESSION_KEY, body.refresh_token);
+    held = body.refresh_token || saved;
+    if (store(SESSION_KEY)) store(SESSION_KEY, held);
     return true;
   }
   async function call(path, method, body) {
@@ -18785,6 +18844,7 @@ ${tableHtml(data2)}
     const [message, setMessage] = React13.useState("");
     const [unlocked, setUnlocked] = React13.useState(false);
     const [checking, setChecking] = React13.useState(true);
+    const [expired, setExpired] = React13.useState(false);
     const load = React13.useCallback(async () => {
       try {
         const res = await call("institution", "GET");
@@ -18794,19 +18854,27 @@ ${tableHtml(data2)}
         writeCache(next);
         setReady(true);
         setMessage("");
-      } catch {
+      } catch (error) {
         setReady(true);
-        setMessage(OFFLINE);
+        if (String(error).indexOf("no session") >= 0) {
+          setUnlocked(false);
+          setExpired(true);
+          setMessage("");
+        } else {
+          setMessage(OFFLINE);
+        }
       }
     }, []);
     React13.useEffect(() => {
       let live = true;
       (async () => {
+        const kept = store(SESSION_KEY) !== null;
         const remembered = await renew().catch(() => false);
         if (!live) return;
         setUnlocked(remembered);
         setChecking(false);
         if (remembered) void load();
+        else if (kept) setExpired(true);
       })();
       return () => {
         live = false;
@@ -18821,18 +18889,19 @@ ${tableHtml(data2)}
         return merged;
       });
     }, []);
-    const unlock = React13.useCallback(async (value) => {
+    const unlock = React13.useCallback(async (value, remember) => {
       try {
-        await signInWithCode(value.trim());
+        await signInWithCode(value.trim(), remember);
       } catch {
         return false;
       }
       setUnlocked(true);
       setChecking(false);
+      setExpired(false);
       void load();
       return true;
     }, [load]);
-    return { data: data2, ready, message, unlocked, checking, unlock, set };
+    return { data: data2, ready, message, unlocked, checking, expired, unlock, set };
   }
 
   // src/App.tsx
@@ -19352,20 +19421,21 @@ ${tableHtml(data2)}
     const [code, setCode] = import_react30.default.useState("");
     const [error, setError] = import_react30.default.useState(false);
     const [busy, setBusy] = import_react30.default.useState(false);
+    const [remember, setRemember] = import_react30.default.useState(false);
     const onExport = window.location.hash.indexOf("/export") >= 0;
     if (store2.unlocked || onExport) return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Screens, {});
     if (store2.checking) return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0647\u0627\u062A\u0641\u2026" });
     const submit = async () => {
       if (busy) return;
       setBusy(true);
-      const ok = await store2.unlock(code);
+      const ok = await store2.unlock(code, remember);
       setBusy(false);
       if (!ok) setError(true);
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-gate", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("img", { className: "tut-logo", src: logo_default, alt: "" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-gate-title", children: "\u0631\u0645\u0632 \u0627\u0644\u0645\u0624\u0633\u0633\u0629" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-gate-note", children: "\u064A\u064F\u0637\u0644\u0628 \u0641\u064A \u0643\u0644 \u0645\u0631\u0629 \u062A\u0641\u062A\u062D \u0641\u064A\u0647\u0627 \u0627\u0644\u062A\u0637\u0628\u064A\u0642\u060C \u0648\u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-gate-note", children: "\u064A\u064F\u062A\u062D\u0642\u0642 \u0645\u0646\u0647 \u0641\u064A \u062E\u0627\u062F\u0645 \u0627\u0644\u0645\u0624\u0633\u0633\u0629\u060C \u0648\u0644\u0627 \u064A\u064F\u062D\u0641\u0638 \u0639\u0644\u0649 \u0627\u0644\u0647\u0627\u062A\u0641." }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
         "input",
         {
@@ -19383,7 +19453,22 @@ ${tableHtml(data2)}
           }
         }
       ),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-remember", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "input",
+          {
+            type: "checkbox",
+            checked: remember,
+            onChange: (event) => setRemember(event.target.checked)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-remember-title", children: "\u062A\u0630\u0643\u0631\u0646\u064A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0647\u0627\u062A\u0641" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-remember-note", children: "\u064A\u0628\u0642\u0649 \u0627\u0644\u062F\u062E\u0648\u0644 \u0645\u062D\u0641\u0648\u0638\u064B\u0627 \u0647\u0646\u0627\u060C \u0641\u0644\u0627 \u064A\u064F\u0637\u0644\u0628 \u0627\u0644\u0631\u0645\u0632 \u0641\u064A \u0627\u0644\u0645\u0631\u0629 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." })
+        ] })
+      ] }),
       error ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-gate-error", children: "\u0627\u0644\u0631\u0645\u0632 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D. \u062A\u062D\u0642\u0642 \u0645\u0646\u0647 \u0648\u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629." }) : null,
+      !error && store2.expired ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-gate-error", children: "\u0627\u0646\u062A\u0647\u062A \u0627\u0644\u062C\u0644\u0633\u0629 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629. \u0623\u062F\u062E\u0644 \u0631\u0645\u0632 \u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u0645\u0646 \u062C\u062F\u064A\u062F." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-primary", disabled: busy, onClick: () => void submit(), children: "\u062F\u062E\u0648\u0644" })
     ] });
   }
