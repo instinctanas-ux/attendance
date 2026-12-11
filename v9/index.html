@@ -5460,7 +5460,7 @@ body {
 .tut-names {
   display: flex;
   flex-direction: column;
-  margin-top: 4px;
+  margin-top: 8px;
 }
 .tut-nrow {
   display: flex;
@@ -5587,8 +5587,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
-  padding: 10px 0;
+  gap: 10px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--tut-line-soft);
 }
 .tut-exam-tools {
@@ -5892,9 +5892,9 @@ body {
 .tut-roster-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-height: 54px;
-  padding: 8px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--tut-line-soft);
   flex-wrap: wrap;
 }
@@ -6045,8 +6045,8 @@ h1 {
 .tut-levels {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 14px;
+  margin-top: 8px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -6177,13 +6177,15 @@ h1 {
   min-height: 68px;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
+  gap: 12px;
+  padding: 16px;
 }
 .tut-level-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 2px;
 }
 .tut-confirm-pair {
   display: inline-flex;
@@ -6235,6 +6237,11 @@ h1 {
 .tut-page {
   width: 100%;
 }
+.tut-subject-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 @media (min-width: 720px) {
   .tut-page {
     max-width: 940px;
@@ -6243,7 +6250,7 @@ h1 {
   .tut-levels {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
     align-items: stretch;
   }
   .tut-names {
@@ -6267,6 +6274,15 @@ h1 {
   }
   .tut-krow {
     padding: 12px 0;
+  }
+  .tut-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .tut-subject-grid .tut-levels {
+    display: contents;
   }
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
@@ -20247,75 +20263,77 @@ ${tableHtml(data2)}
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: mode === "roster" ? "/roster" : "/", kicker: mode === "roster" ? "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630" : "\u0627\u0644\u0645\u0648\u0627\u062F", title: level.name }),
-      subjects.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
-        "\u0627\u0644\u0645\u0648\u0627\u062F"
-      ] }), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F", tone: "note", children: "\u0623\u0636\u0641 \u0645\u0627\u062F\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649\u060C \u062B\u0645 \u0623\u0636\u0641 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627." }) }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-level", children: renaming === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-        "input",
-        {
-          className: "file-field tut-roster-input",
-          value: nameDraft,
-          autoFocus: true,
-          onChange: (event) => setNameDraft(event.target.value),
-          onBlur: () => {
-            void store2.renameSubject(level.id, subject.id, nameDraft);
-            setRenaming(null);
-          },
-          onKeyDown: (event) => {
-            if (event.key === "Enter") {
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-subject-grid", children: [
+        subjects.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
+          "\u0627\u0644\u0645\u0648\u0627\u062F"
+        ] }), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F", tone: "note", children: "\u0623\u0636\u0641 \u0645\u0627\u062F\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649\u060C \u062B\u0645 \u0623\u0636\u0641 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627." }) }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-level", children: renaming === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "input",
+          {
+            className: "file-field tut-roster-input",
+            value: nameDraft,
+            autoFocus: true,
+            onChange: (event) => setNameDraft(event.target.value),
+            onBlur: () => {
               void store2.renameSubject(level.id, subject.id, nameDraft);
               setRenaming(null);
-            }
-          }
-        }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
-          Link,
-          {
-            to: mode === "roster" ? "/roster/list" : "/absences",
-            className: "tut-level-main",
-            onClick: () => choose(level.id, subject.id),
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-name", children: subject.name }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-meta", children: studentsLabel((store2.data[`${level.id}/${subject.id}`] || EMPTY_LEVEL).n.length) })
-            ]
-          }
-        ),
-        confirmRemove === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-level-warn", children: "\u062D\u0630\u0641 \u0627\u0644\u0645\u0627\u062F\u0629 \u064A\u0632\u064A\u0644 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627 \u0648\u0646\u0642\u0637\u0647\u0645 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649." }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-level-actions", children: confirmRemove === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-confirm-pair", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641", danger: true, onClick: () => {
-            void store2.removeSubject(level.id, subject.id);
-            setConfirmRemove(null);
-          } }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u0625\u0644\u063A\u0627\u0621", onClick: () => setConfirmRemove(null) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "edit", label: "\u062A\u0639\u062F\u064A\u0644", onClick: () => {
-            setRenaming(subject.id);
-            setNameDraft(subject.name);
-          } }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062D\u0630\u0641", onClick: () => setConfirmRemove(subject.id) })
-        ] }) })
-      ] }) }, subject.id)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
-        "\u0625\u0636\u0627\u0641\u0629 \u0645\u0627\u062F\u0629"
-      ] }), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u062F\u0629" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-            "input",
-            {
-              className: "file-field",
-              value: draft,
-              placeholder: "\u0645\u062B\u0627\u0644: \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
-              onChange: (event) => setDraft(event.target.value),
-              onKeyDown: (event) => {
-                if (event.key === "Enter") void add();
+            },
+            onKeyDown: (event) => {
+              if (event.key === "Enter") {
+                void store2.renameSubject(level.id, subject.id, nameDraft);
+                setRenaming(null);
               }
             }
-          )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => void add(), children: "\u0625\u0636\u0627\u0641\u0629 \u0645\u0627\u062F\u0629" }) })
+          }
+        ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+            Link,
+            {
+              to: mode === "roster" ? "/roster/list" : "/absences",
+              className: "tut-level-main",
+              onClick: () => choose(level.id, subject.id),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-name", children: subject.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-meta", children: studentsLabel((store2.data[`${level.id}/${subject.id}`] || EMPTY_LEVEL).n.length) })
+              ]
+            }
+          ),
+          confirmRemove === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-level-warn", children: "\u062D\u0630\u0641 \u0627\u0644\u0645\u0627\u062F\u0629 \u064A\u0632\u064A\u0644 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627 \u0648\u0646\u0642\u0637\u0647\u0645 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649." }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-level-actions", children: confirmRemove === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-confirm-pair", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641", danger: true, onClick: () => {
+              void store2.removeSubject(level.id, subject.id);
+              setConfirmRemove(null);
+            } }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "back", label: "\u0625\u0644\u063A\u0627\u0621", onClick: () => setConfirmRemove(null) })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "edit", label: "\u062A\u0639\u062F\u064A\u0644", onClick: () => {
+              setRenaming(subject.id);
+              setNameDraft(subject.name);
+            } }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MiniAction, { icon: "trash", label: "\u062D\u0630\u0641", onClick: () => setConfirmRemove(subject.id) })
+          ] }) })
+        ] }) }, subject.id)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
+          "\u0625\u0636\u0627\u0641\u0629 \u0645\u0627\u062F\u0629"
+        ] }), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u062F\u0629" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+              "input",
+              {
+                className: "file-field",
+                value: draft,
+                placeholder: "\u0645\u062B\u0627\u0644: \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
+                onChange: (event) => setDraft(event.target.value),
+                onKeyDown: (event) => {
+                  if (event.key === "Enter") void add();
+                }
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => void add(), children: "\u0625\u0636\u0627\u0641\u0629 \u0645\u0627\u062F\u0629" }) })
+        ] })
       ] })
     ] });
   }
