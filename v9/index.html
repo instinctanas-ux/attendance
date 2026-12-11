@@ -6142,8 +6142,8 @@ body {
         throw a._result;
       }
       var U3 = { current: null };
-      var V2 = { transition: null };
-      var W3 = { ReactCurrentDispatcher: U3, ReactCurrentBatchConfig: V2, ReactCurrentOwner: K2 };
+      var V3 = { transition: null };
+      var W3 = { ReactCurrentDispatcher: U3, ReactCurrentBatchConfig: V3, ReactCurrentOwner: K2 };
       function X3() {
         throw Error("act(...) is not supported in production builds of React.");
       }
@@ -6216,12 +6216,12 @@ body {
         return { $$typeof: x2, type: a, compare: void 0 === b ? null : b };
       };
       exports.startTransition = function(a) {
-        var b = V2.transition;
-        V2.transition = {};
+        var b = V3.transition;
+        V3.transition = {};
         try {
           a();
         } finally {
-          V2.transition = b;
+          V3.transition = b;
         }
       };
       exports.unstable_act = X3;
@@ -10995,7 +10995,7 @@ body {
       var Jj = false;
       var U3 = false;
       var Kj = "function" === typeof WeakSet ? WeakSet : Set;
-      var V2 = null;
+      var V3 = null;
       function Lj(a, b) {
         var c = a.ref;
         if (null !== c) if ("function" === typeof c) try {
@@ -11058,9 +11058,9 @@ body {
         } else c = null;
         Df = { focusedElem: a, selectionRange: c };
         dd = false;
-        for (V2 = b; null !== V2; ) if (b = V2, a = b.child, 0 !== (b.subtreeFlags & 1028) && null !== a) a.return = b, V2 = a;
-        else for (; null !== V2; ) {
-          b = V2;
+        for (V3 = b; null !== V3; ) if (b = V3, a = b.child, 0 !== (b.subtreeFlags & 1028) && null !== a) a.return = b, V3 = a;
+        else for (; null !== V3; ) {
+          b = V3;
           try {
             var n = b.alternate;
             if (0 !== (b.flags & 1024)) switch (b.tag) {
@@ -11092,10 +11092,10 @@ body {
           a = b.sibling;
           if (null !== a) {
             a.return = b.return;
-            V2 = a;
+            V3 = a;
             break;
           }
-          V2 = b.return;
+          V3 = b.return;
         }
         n = Nj;
         Nj = false;
@@ -11416,9 +11416,9 @@ body {
             ek(a);
             if (d & 8192) {
               l2 = null !== a.memoizedState;
-              if ((a.stateNode.isHidden = l2) && !m && 0 !== (a.mode & 1)) for (V2 = a, m = a.child; null !== m; ) {
-                for (q2 = V2 = m; null !== V2; ) {
-                  r = V2;
+              if ((a.stateNode.isHidden = l2) && !m && 0 !== (a.mode & 1)) for (V3 = a, m = a.child; null !== m; ) {
+                for (q2 = V3 = m; null !== V3; ) {
+                  r = V3;
                   y = r.child;
                   switch (r.tag) {
                     case 0:
@@ -11449,7 +11449,7 @@ body {
                         continue;
                       }
                   }
-                  null !== y ? (y.return = r, V2 = y) : gk(q2);
+                  null !== y ? (y.return = r, V3 = y) : gk(q2);
                 }
                 m = m.sibling;
               }
@@ -11537,12 +11537,12 @@ body {
         b & 4096 && (a.flags &= -4097);
       }
       function hk(a, b, c) {
-        V2 = a;
+        V3 = a;
         ik(a, b, c);
       }
       function ik(a, b, c) {
-        for (var d = 0 !== (a.mode & 1); null !== V2; ) {
-          var e2 = V2, f2 = e2.child;
+        for (var d = 0 !== (a.mode & 1); null !== V3; ) {
+          var e2 = V3, f2 = e2.child;
           if (22 === e2.tag && d) {
             var g = null !== e2.memoizedState || Jj;
             if (!g) {
@@ -11550,19 +11550,19 @@ body {
               h2 = Jj;
               var l2 = U3;
               Jj = g;
-              if ((U3 = k3) && !l2) for (V2 = e2; null !== V2; ) g = V2, k3 = g.child, 22 === g.tag && null !== g.memoizedState ? jk(e2) : null !== k3 ? (k3.return = g, V2 = k3) : jk(e2);
-              for (; null !== f2; ) V2 = f2, ik(f2, b, c), f2 = f2.sibling;
-              V2 = e2;
+              if ((U3 = k3) && !l2) for (V3 = e2; null !== V3; ) g = V3, k3 = g.child, 22 === g.tag && null !== g.memoizedState ? jk(e2) : null !== k3 ? (k3.return = g, V3 = k3) : jk(e2);
+              for (; null !== f2; ) V3 = f2, ik(f2, b, c), f2 = f2.sibling;
+              V3 = e2;
               Jj = h2;
               U3 = l2;
             }
             kk(a, b, c);
-          } else 0 !== (e2.subtreeFlags & 8772) && null !== f2 ? (f2.return = e2, V2 = f2) : kk(a, b, c);
+          } else 0 !== (e2.subtreeFlags & 8772) && null !== f2 ? (f2.return = e2, V3 = f2) : kk(a, b, c);
         }
       }
       function kk(a) {
-        for (; null !== V2; ) {
-          var b = V2;
+        for (; null !== V3; ) {
+          var b = V3;
           if (0 !== (b.flags & 8772)) {
             var c = b.alternate;
             try {
@@ -11647,37 +11647,37 @@ body {
             }
           }
           if (b === a) {
-            V2 = null;
+            V3 = null;
             break;
           }
           c = b.sibling;
           if (null !== c) {
             c.return = b.return;
-            V2 = c;
+            V3 = c;
             break;
           }
-          V2 = b.return;
+          V3 = b.return;
         }
       }
       function gk(a) {
-        for (; null !== V2; ) {
-          var b = V2;
+        for (; null !== V3; ) {
+          var b = V3;
           if (b === a) {
-            V2 = null;
+            V3 = null;
             break;
           }
           var c = b.sibling;
           if (null !== c) {
             c.return = b.return;
-            V2 = c;
+            V3 = c;
             break;
           }
-          V2 = b.return;
+          V3 = b.return;
         }
       }
       function jk(a) {
-        for (; null !== V2; ) {
-          var b = V2;
+        for (; null !== V3; ) {
+          var b = V3;
           try {
             switch (b.tag) {
               case 0:
@@ -11719,16 +11719,16 @@ body {
             W3(b, b.return, k3);
           }
           if (b === a) {
-            V2 = null;
+            V3 = null;
             break;
           }
           var h2 = b.sibling;
           if (null !== h2) {
             h2.return = b.return;
-            V2 = h2;
+            V3 = h2;
             break;
           }
-          V2 = b.return;
+          V3 = b.return;
         }
       }
       var lk = Math.ceil;
@@ -12310,15 +12310,15 @@ body {
               if (0 !== (K2 & 6)) throw Error(p(331));
               var e2 = K2;
               K2 |= 4;
-              for (V2 = a.current; null !== V2; ) {
-                var f2 = V2, g = f2.child;
-                if (0 !== (V2.flags & 16)) {
+              for (V3 = a.current; null !== V3; ) {
+                var f2 = V3, g = f2.child;
+                if (0 !== (V3.flags & 16)) {
                   var h2 = f2.deletions;
                   if (null !== h2) {
                     for (var k3 = 0; k3 < h2.length; k3++) {
                       var l2 = h2[k3];
-                      for (V2 = l2; null !== V2; ) {
-                        var m = V2;
+                      for (V3 = l2; null !== V3; ) {
+                        var m = V3;
                         switch (m.tag) {
                           case 0:
                           case 11:
@@ -12326,21 +12326,21 @@ body {
                             Pj(8, m, f2);
                         }
                         var q2 = m.child;
-                        if (null !== q2) q2.return = m, V2 = q2;
-                        else for (; null !== V2; ) {
-                          m = V2;
+                        if (null !== q2) q2.return = m, V3 = q2;
+                        else for (; null !== V3; ) {
+                          m = V3;
                           var r = m.sibling, y = m.return;
                           Sj(m);
                           if (m === l2) {
-                            V2 = null;
+                            V3 = null;
                             break;
                           }
                           if (null !== r) {
                             r.return = y;
-                            V2 = r;
+                            V3 = r;
                             break;
                           }
-                          V2 = y;
+                          V3 = y;
                         }
                       }
                     }
@@ -12356,12 +12356,12 @@ body {
                         } while (null !== t);
                       }
                     }
-                    V2 = f2;
+                    V3 = f2;
                   }
                 }
-                if (0 !== (f2.subtreeFlags & 2064) && null !== g) g.return = f2, V2 = g;
-                else b: for (; null !== V2; ) {
-                  f2 = V2;
+                if (0 !== (f2.subtreeFlags & 2064) && null !== g) g.return = f2, V3 = g;
+                else b: for (; null !== V3; ) {
+                  f2 = V3;
                   if (0 !== (f2.flags & 2048)) switch (f2.tag) {
                     case 0:
                     case 11:
@@ -12371,19 +12371,19 @@ body {
                   var x2 = f2.sibling;
                   if (null !== x2) {
                     x2.return = f2.return;
-                    V2 = x2;
+                    V3 = x2;
                     break b;
                   }
-                  V2 = f2.return;
+                  V3 = f2.return;
                 }
               }
               var w2 = a.current;
-              for (V2 = w2; null !== V2; ) {
-                g = V2;
+              for (V3 = w2; null !== V3; ) {
+                g = V3;
                 var u = g.child;
-                if (0 !== (g.subtreeFlags & 2064) && null !== u) u.return = g, V2 = u;
-                else b: for (g = w2; null !== V2; ) {
-                  h2 = V2;
+                if (0 !== (g.subtreeFlags & 2064) && null !== u) u.return = g, V3 = u;
+                else b: for (g = w2; null !== V3; ) {
+                  h2 = V3;
                   if (0 !== (h2.flags & 2048)) try {
                     switch (h2.tag) {
                       case 0:
@@ -12395,16 +12395,16 @@ body {
                     W3(h2, h2.return, na2);
                   }
                   if (h2 === g) {
-                    V2 = null;
+                    V3 = null;
                     break b;
                   }
                   var F2 = h2.sibling;
                   if (null !== F2) {
                     F2.return = h2.return;
-                    V2 = F2;
+                    V3 = F2;
                     break b;
                   }
-                  V2 = h2.return;
+                  V3 = h2.return;
                 }
               }
               K2 = e2;
@@ -13404,8 +13404,8 @@ body {
       n.push(w2);
       let T = s(g, v);
       for (let A2 = 0; A2 < T.length; ++A2) {
-        let V2 = T[A2];
-        n.push(y + V2);
+        let V3 = T[A2];
+        n.push(y + V3);
       }
       i = c + (i.length > 0 ? " " + i : i);
     }
@@ -13474,8 +13474,8 @@ body {
   var Je = (e2) => He.test(e2);
   var Qe = (e2) => $e.test(e2);
   var se = () => {
-    let e2 = f("colors"), t = f("spacing"), r = f("blur"), o = f("brightness"), s = f("borderColor"), n = f("borderRadius"), a = f("borderSpacing"), i = f("borderWidth"), d = f("contrast"), c = f("grayscale"), u = f("hueRotate"), m = f("invert"), h2 = f("gap"), S = f("gradientColorStops"), v = f("gradientColorStopPositions"), g = f("inset"), p = f("margin"), y = f("opacity"), w2 = f("padding"), T = f("saturate"), A2 = f("scale"), V2 = f("sepia"), K2 = f("skew"), Z2 = f("space"), q2 = f("translate"), H2 = () => ["auto", "contain", "none"], $ = () => ["auto", "hidden", "clip", "visible", "scroll"], D2 = () => ["auto", l, t], b = () => [l, t], Y = () => ["", k, R], G2 = () => ["auto", P, l], J2 = () => ["bottom", "center", "left", "left-bottom", "left-top", "right", "right-bottom", "right-top", "top"], j = () => ["solid", "dashed", "dotted", "double", "none"], Q2 = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], F2 = () => ["start", "end", "center", "between", "around", "evenly", "stretch"], _2 = () => ["", "0", l], ee2 = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], C = () => [P, l];
-    return { cacheSize: 500, separator: ":", theme: { colors: [B], spacing: [k, R], blur: ["none", "", z, l], brightness: C(), borderColor: [e2], borderRadius: ["none", "", "full", z, l], borderSpacing: b(), borderWidth: Y(), contrast: C(), grayscale: _2(), hueRotate: C(), invert: _2(), gap: b(), gradientColorStops: [e2], gradientColorStopPositions: [De, R], inset: D2(), margin: D2(), opacity: C(), padding: b(), saturate: C(), scale: C(), sepia: _2(), skew: C(), space: b(), translate: b() }, classGroups: { aspect: [{ aspect: ["auto", "square", "video", l] }], container: ["container"], columns: [{ columns: [z] }], "break-after": [{ "break-after": ee2() }], "break-before": [{ "break-before": ee2() }], "break-inside": [{ "break-inside": ["auto", "avoid", "avoid-page", "avoid-column"] }], "box-decoration": [{ "box-decoration": ["slice", "clone"] }], box: [{ box: ["border", "content"] }], display: ["block", "inline-block", "inline", "flex", "inline-flex", "table", "inline-table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row-group", "table-row", "flow-root", "grid", "inline-grid", "contents", "list-item", "hidden"], float: [{ float: ["right", "left", "none", "start", "end"] }], clear: [{ clear: ["left", "right", "both", "none", "start", "end"] }], isolation: ["isolate", "isolation-auto"], "object-fit": [{ object: ["contain", "cover", "fill", "none", "scale-down"] }], "object-position": [{ object: [...J2(), l] }], overflow: [{ overflow: $() }], "overflow-x": [{ "overflow-x": $() }], "overflow-y": [{ "overflow-y": $() }], overscroll: [{ overscroll: H2() }], "overscroll-x": [{ "overscroll-x": H2() }], "overscroll-y": [{ "overscroll-y": H2() }], position: ["static", "fixed", "absolute", "relative", "sticky"], inset: [{ inset: [g] }], "inset-x": [{ "inset-x": [g] }], "inset-y": [{ "inset-y": [g] }], start: [{ start: [g] }], end: [{ end: [g] }], top: [{ top: [g] }], right: [{ right: [g] }], bottom: [{ bottom: [g] }], left: [{ left: [g] }], visibility: ["visible", "invisible", "collapse"], z: [{ z: ["auto", N, l] }], basis: [{ basis: D2() }], "flex-direction": [{ flex: ["row", "row-reverse", "col", "col-reverse"] }], "flex-wrap": [{ flex: ["wrap", "wrap-reverse", "nowrap"] }], flex: [{ flex: ["1", "auto", "initial", "none", l] }], grow: [{ grow: _2() }], shrink: [{ shrink: _2() }], order: [{ order: ["first", "last", "none", N, l] }], "grid-cols": [{ "grid-cols": [B] }], "col-start-end": [{ col: ["auto", { span: ["full", N, l] }, l] }], "col-start": [{ "col-start": G2() }], "col-end": [{ "col-end": G2() }], "grid-rows": [{ "grid-rows": [B] }], "row-start-end": [{ row: ["auto", { span: [N, l] }, l] }], "row-start": [{ "row-start": G2() }], "row-end": [{ "row-end": G2() }], "grid-flow": [{ "grid-flow": ["row", "col", "dense", "row-dense", "col-dense"] }], "auto-cols": [{ "auto-cols": ["auto", "min", "max", "fr", l] }], "auto-rows": [{ "auto-rows": ["auto", "min", "max", "fr", l] }], gap: [{ gap: [h2] }], "gap-x": [{ "gap-x": [h2] }], "gap-y": [{ "gap-y": [h2] }], "justify-content": [{ justify: ["normal", ...F2()] }], "justify-items": [{ "justify-items": ["start", "end", "center", "stretch"] }], "justify-self": [{ "justify-self": ["auto", "start", "end", "center", "stretch"] }], "align-content": [{ content: ["normal", ...F2(), "baseline"] }], "align-items": [{ items: ["start", "end", "center", "baseline", "stretch"] }], "align-self": [{ self: ["auto", "start", "end", "center", "stretch", "baseline"] }], "place-content": [{ "place-content": [...F2(), "baseline"] }], "place-items": [{ "place-items": ["start", "end", "center", "baseline", "stretch"] }], "place-self": [{ "place-self": ["auto", "start", "end", "center", "stretch"] }], p: [{ p: [w2] }], px: [{ px: [w2] }], py: [{ py: [w2] }], ps: [{ ps: [w2] }], pe: [{ pe: [w2] }], pt: [{ pt: [w2] }], pr: [{ pr: [w2] }], pb: [{ pb: [w2] }], pl: [{ pl: [w2] }], m: [{ m: [p] }], mx: [{ mx: [p] }], my: [{ my: [p] }], ms: [{ ms: [p] }], me: [{ me: [p] }], mt: [{ mt: [p] }], mr: [{ mr: [p] }], mb: [{ mb: [p] }], ml: [{ ml: [p] }], "space-x": [{ "space-x": [Z2] }], "space-x-reverse": ["space-x-reverse"], "space-y": [{ "space-y": [Z2] }], "space-y-reverse": ["space-y-reverse"], w: [{ w: ["auto", "min", "max", "fit", "svw", "lvw", "dvw", l, t] }], "min-w": [{ "min-w": [l, t, "min", "max", "fit"] }], "max-w": [{ "max-w": [l, t, "none", "full", "min", "max", "fit", "prose", { screen: [z] }, z] }], h: [{ h: [l, t, "auto", "min", "max", "fit", "svh", "lvh", "dvh"] }], "min-h": [{ "min-h": [l, t, "min", "max", "fit", "svh", "lvh", "dvh"] }], "max-h": [{ "max-h": [l, t, "min", "max", "fit", "svh", "lvh", "dvh"] }], size: [{ size: [l, t, "auto", "min", "max", "fit"] }], "font-size": [{ text: ["base", z, R] }], "font-smoothing": ["antialiased", "subpixel-antialiased"], "font-style": ["italic", "not-italic"], "font-weight": [{ font: ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black", U] }], "font-family": [{ font: [B] }], "fvn-normal": ["normal-nums"], "fvn-ordinal": ["ordinal"], "fvn-slashed-zero": ["slashed-zero"], "fvn-figure": ["lining-nums", "oldstyle-nums"], "fvn-spacing": ["proportional-nums", "tabular-nums"], "fvn-fraction": ["diagonal-fractions", "stacked-fractions"], tracking: [{ tracking: ["tighter", "tight", "normal", "wide", "wider", "widest", l] }], "line-clamp": [{ "line-clamp": ["none", P, U] }], leading: [{ leading: ["none", "tight", "snug", "normal", "relaxed", "loose", k, l] }], "list-image": [{ "list-image": ["none", l] }], "list-style-type": [{ list: ["none", "disc", "decimal", l] }], "list-style-position": [{ list: ["inside", "outside"] }], "placeholder-color": [{ placeholder: [e2] }], "placeholder-opacity": [{ "placeholder-opacity": [y] }], "text-alignment": [{ text: ["left", "center", "right", "justify", "start", "end"] }], "text-color": [{ text: [e2] }], "text-opacity": [{ "text-opacity": [y] }], "text-decoration": ["underline", "overline", "line-through", "no-underline"], "text-decoration-style": [{ decoration: [...j(), "wavy"] }], "text-decoration-thickness": [{ decoration: ["auto", "from-font", k, R] }], "underline-offset": [{ "underline-offset": ["auto", k, l] }], "text-decoration-color": [{ decoration: [e2] }], "text-transform": ["uppercase", "lowercase", "capitalize", "normal-case"], "text-overflow": ["truncate", "text-ellipsis", "text-clip"], "text-wrap": [{ text: ["wrap", "nowrap", "balance", "pretty"] }], indent: [{ indent: b() }], "vertical-align": [{ align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", l] }], whitespace: [{ whitespace: ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] }], break: [{ break: ["normal", "words", "all", "keep"] }], hyphens: [{ hyphens: ["none", "manual", "auto"] }], content: [{ content: ["none", l] }], "bg-attachment": [{ bg: ["fixed", "local", "scroll"] }], "bg-clip": [{ "bg-clip": ["border", "padding", "content", "text"] }], "bg-opacity": [{ "bg-opacity": [y] }], "bg-origin": [{ "bg-origin": ["border", "padding", "content"] }], "bg-position": [{ bg: [...J2(), Xe] }], "bg-repeat": [{ bg: ["no-repeat", { repeat: ["", "x", "y", "round", "space"] }] }], "bg-size": [{ bg: ["auto", "cover", "contain", Ue] }], "bg-image": [{ bg: ["none", { "gradient-to": ["t", "tr", "r", "br", "b", "bl", "l", "tl"] }, Ze] }], "bg-color": [{ bg: [e2] }], "gradient-from-pos": [{ from: [v] }], "gradient-via-pos": [{ via: [v] }], "gradient-to-pos": [{ to: [v] }], "gradient-from": [{ from: [S] }], "gradient-via": [{ via: [S] }], "gradient-to": [{ to: [S] }], rounded: [{ rounded: [n] }], "rounded-s": [{ "rounded-s": [n] }], "rounded-e": [{ "rounded-e": [n] }], "rounded-t": [{ "rounded-t": [n] }], "rounded-r": [{ "rounded-r": [n] }], "rounded-b": [{ "rounded-b": [n] }], "rounded-l": [{ "rounded-l": [n] }], "rounded-ss": [{ "rounded-ss": [n] }], "rounded-se": [{ "rounded-se": [n] }], "rounded-ee": [{ "rounded-ee": [n] }], "rounded-es": [{ "rounded-es": [n] }], "rounded-tl": [{ "rounded-tl": [n] }], "rounded-tr": [{ "rounded-tr": [n] }], "rounded-br": [{ "rounded-br": [n] }], "rounded-bl": [{ "rounded-bl": [n] }], "border-w": [{ border: [i] }], "border-w-x": [{ "border-x": [i] }], "border-w-y": [{ "border-y": [i] }], "border-w-s": [{ "border-s": [i] }], "border-w-e": [{ "border-e": [i] }], "border-w-t": [{ "border-t": [i] }], "border-w-r": [{ "border-r": [i] }], "border-w-b": [{ "border-b": [i] }], "border-w-l": [{ "border-l": [i] }], "border-opacity": [{ "border-opacity": [y] }], "border-style": [{ border: [...j(), "hidden"] }], "divide-x": [{ "divide-x": [i] }], "divide-x-reverse": ["divide-x-reverse"], "divide-y": [{ "divide-y": [i] }], "divide-y-reverse": ["divide-y-reverse"], "divide-opacity": [{ "divide-opacity": [y] }], "divide-style": [{ divide: j() }], "border-color": [{ border: [s] }], "border-color-x": [{ "border-x": [s] }], "border-color-y": [{ "border-y": [s] }], "border-color-s": [{ "border-s": [s] }], "border-color-e": [{ "border-e": [s] }], "border-color-t": [{ "border-t": [s] }], "border-color-r": [{ "border-r": [s] }], "border-color-b": [{ "border-b": [s] }], "border-color-l": [{ "border-l": [s] }], "divide-color": [{ divide: [s] }], "outline-style": [{ outline: ["", ...j()] }], "outline-offset": [{ "outline-offset": [k, l] }], "outline-w": [{ outline: [k, R] }], "outline-color": [{ outline: [e2] }], "ring-w": [{ ring: Y() }], "ring-w-inset": ["ring-inset"], "ring-color": [{ ring: [e2] }], "ring-opacity": [{ "ring-opacity": [y] }], "ring-offset-w": [{ "ring-offset": [k, R] }], "ring-offset-color": [{ "ring-offset": [e2] }], shadow: [{ shadow: ["", "inner", "none", z, qe] }], "shadow-color": [{ shadow: [B] }], opacity: [{ opacity: [y] }], "mix-blend": [{ "mix-blend": [...Q2(), "plus-lighter", "plus-darker"] }], "bg-blend": [{ "bg-blend": Q2() }], filter: [{ filter: ["", "none"] }], blur: [{ blur: [r] }], brightness: [{ brightness: [o] }], contrast: [{ contrast: [d] }], "drop-shadow": [{ "drop-shadow": ["", "none", z, l] }], grayscale: [{ grayscale: [c] }], "hue-rotate": [{ "hue-rotate": [u] }], invert: [{ invert: [m] }], saturate: [{ saturate: [T] }], sepia: [{ sepia: [V2] }], "backdrop-filter": [{ "backdrop-filter": ["", "none"] }], "backdrop-blur": [{ "backdrop-blur": [r] }], "backdrop-brightness": [{ "backdrop-brightness": [o] }], "backdrop-contrast": [{ "backdrop-contrast": [d] }], "backdrop-grayscale": [{ "backdrop-grayscale": [c] }], "backdrop-hue-rotate": [{ "backdrop-hue-rotate": [u] }], "backdrop-invert": [{ "backdrop-invert": [m] }], "backdrop-opacity": [{ "backdrop-opacity": [y] }], "backdrop-saturate": [{ "backdrop-saturate": [T] }], "backdrop-sepia": [{ "backdrop-sepia": [V2] }], "border-collapse": [{ border: ["collapse", "separate"] }], "border-spacing": [{ "border-spacing": [a] }], "border-spacing-x": [{ "border-spacing-x": [a] }], "border-spacing-y": [{ "border-spacing-y": [a] }], "table-layout": [{ table: ["auto", "fixed"] }], caption: [{ caption: ["top", "bottom"] }], transition: [{ transition: ["none", "all", "", "colors", "opacity", "shadow", "transform", l] }], duration: [{ duration: C() }], ease: [{ ease: ["linear", "in", "out", "in-out", l] }], delay: [{ delay: C() }], animate: [{ animate: ["none", "spin", "ping", "pulse", "bounce", l] }], transform: [{ transform: ["", "gpu", "none"] }], scale: [{ scale: [A2] }], "scale-x": [{ "scale-x": [A2] }], "scale-y": [{ "scale-y": [A2] }], rotate: [{ rotate: [N, l] }], "translate-x": [{ "translate-x": [q2] }], "translate-y": [{ "translate-y": [q2] }], "skew-x": [{ "skew-x": [K2] }], "skew-y": [{ "skew-y": [K2] }], "transform-origin": [{ origin: ["center", "top", "top-right", "right", "bottom-right", "bottom", "bottom-left", "left", "top-left", l] }], accent: [{ accent: ["auto", e2] }], appearance: [{ appearance: ["none", "auto"] }], cursor: [{ cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", l] }], "caret-color": [{ caret: [e2] }], "pointer-events": [{ "pointer-events": ["none", "auto"] }], resize: [{ resize: ["none", "y", "x", ""] }], "scroll-behavior": [{ scroll: ["auto", "smooth"] }], "scroll-m": [{ "scroll-m": b() }], "scroll-mx": [{ "scroll-mx": b() }], "scroll-my": [{ "scroll-my": b() }], "scroll-ms": [{ "scroll-ms": b() }], "scroll-me": [{ "scroll-me": b() }], "scroll-mt": [{ "scroll-mt": b() }], "scroll-mr": [{ "scroll-mr": b() }], "scroll-mb": [{ "scroll-mb": b() }], "scroll-ml": [{ "scroll-ml": b() }], "scroll-p": [{ "scroll-p": b() }], "scroll-px": [{ "scroll-px": b() }], "scroll-py": [{ "scroll-py": b() }], "scroll-ps": [{ "scroll-ps": b() }], "scroll-pe": [{ "scroll-pe": b() }], "scroll-pt": [{ "scroll-pt": b() }], "scroll-pr": [{ "scroll-pr": b() }], "scroll-pb": [{ "scroll-pb": b() }], "scroll-pl": [{ "scroll-pl": b() }], "snap-align": [{ snap: ["start", "end", "center", "align-none"] }], "snap-stop": [{ snap: ["normal", "always"] }], "snap-type": [{ snap: ["none", "x", "y", "both"] }], "snap-strictness": [{ snap: ["mandatory", "proximity"] }], touch: [{ touch: ["auto", "none", "manipulation"] }], "touch-x": [{ "touch-pan": ["x", "left", "right"] }], "touch-y": [{ "touch-pan": ["y", "up", "down"] }], "touch-pz": ["touch-pinch-zoom"], select: [{ select: ["none", "text", "all", "auto"] }], "will-change": [{ "will-change": ["auto", "scroll", "contents", "transform", l] }], fill: [{ fill: [e2, "none"] }], "stroke-w": [{ stroke: [k, R, U] }], stroke: [{ stroke: [e2, "none"] }], sr: ["sr-only", "not-sr-only"], "forced-color-adjust": [{ "forced-color-adjust": ["auto", "none"] }] }, conflictingClassGroups: { overflow: ["overflow-x", "overflow-y"], overscroll: ["overscroll-x", "overscroll-y"], inset: ["inset-x", "inset-y", "start", "end", "top", "right", "bottom", "left"], "inset-x": ["right", "left"], "inset-y": ["top", "bottom"], flex: ["basis", "grow", "shrink"], gap: ["gap-x", "gap-y"], p: ["px", "py", "ps", "pe", "pt", "pr", "pb", "pl"], px: ["pr", "pl"], py: ["pt", "pb"], m: ["mx", "my", "ms", "me", "mt", "mr", "mb", "ml"], mx: ["mr", "ml"], my: ["mt", "mb"], size: ["w", "h"], "font-size": ["leading"], "fvn-normal": ["fvn-ordinal", "fvn-slashed-zero", "fvn-figure", "fvn-spacing", "fvn-fraction"], "fvn-ordinal": ["fvn-normal"], "fvn-slashed-zero": ["fvn-normal"], "fvn-figure": ["fvn-normal"], "fvn-spacing": ["fvn-normal"], "fvn-fraction": ["fvn-normal"], "line-clamp": ["display", "overflow"], rounded: ["rounded-s", "rounded-e", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-ss", "rounded-se", "rounded-ee", "rounded-es", "rounded-tl", "rounded-tr", "rounded-br", "rounded-bl"], "rounded-s": ["rounded-ss", "rounded-es"], "rounded-e": ["rounded-se", "rounded-ee"], "rounded-t": ["rounded-tl", "rounded-tr"], "rounded-r": ["rounded-tr", "rounded-br"], "rounded-b": ["rounded-br", "rounded-bl"], "rounded-l": ["rounded-tl", "rounded-bl"], "border-spacing": ["border-spacing-x", "border-spacing-y"], "border-w": ["border-w-s", "border-w-e", "border-w-t", "border-w-r", "border-w-b", "border-w-l"], "border-w-x": ["border-w-r", "border-w-l"], "border-w-y": ["border-w-t", "border-w-b"], "border-color": ["border-color-s", "border-color-e", "border-color-t", "border-color-r", "border-color-b", "border-color-l"], "border-color-x": ["border-color-r", "border-color-l"], "border-color-y": ["border-color-t", "border-color-b"], "scroll-m": ["scroll-mx", "scroll-my", "scroll-ms", "scroll-me", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"], "scroll-mx": ["scroll-mr", "scroll-ml"], "scroll-my": ["scroll-mt", "scroll-mb"], "scroll-p": ["scroll-px", "scroll-py", "scroll-ps", "scroll-pe", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"], "scroll-px": ["scroll-pr", "scroll-pl"], "scroll-py": ["scroll-pt", "scroll-pb"], touch: ["touch-x", "touch-y", "touch-pz"], "touch-x": ["touch"], "touch-y": ["touch"], "touch-pz": ["touch"] }, conflictingClassGroupModifiers: { "font-size": ["leading"] } };
+    let e2 = f("colors"), t = f("spacing"), r = f("blur"), o = f("brightness"), s = f("borderColor"), n = f("borderRadius"), a = f("borderSpacing"), i = f("borderWidth"), d = f("contrast"), c = f("grayscale"), u = f("hueRotate"), m = f("invert"), h2 = f("gap"), S = f("gradientColorStops"), v = f("gradientColorStopPositions"), g = f("inset"), p = f("margin"), y = f("opacity"), w2 = f("padding"), T = f("saturate"), A2 = f("scale"), V3 = f("sepia"), K2 = f("skew"), Z2 = f("space"), q2 = f("translate"), H2 = () => ["auto", "contain", "none"], $ = () => ["auto", "hidden", "clip", "visible", "scroll"], D2 = () => ["auto", l, t], b = () => [l, t], Y = () => ["", k, R], G2 = () => ["auto", P, l], J2 = () => ["bottom", "center", "left", "left-bottom", "left-top", "right", "right-bottom", "right-top", "top"], j = () => ["solid", "dashed", "dotted", "double", "none"], Q2 = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], F2 = () => ["start", "end", "center", "between", "around", "evenly", "stretch"], _2 = () => ["", "0", l], ee2 = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], C = () => [P, l];
+    return { cacheSize: 500, separator: ":", theme: { colors: [B], spacing: [k, R], blur: ["none", "", z, l], brightness: C(), borderColor: [e2], borderRadius: ["none", "", "full", z, l], borderSpacing: b(), borderWidth: Y(), contrast: C(), grayscale: _2(), hueRotate: C(), invert: _2(), gap: b(), gradientColorStops: [e2], gradientColorStopPositions: [De, R], inset: D2(), margin: D2(), opacity: C(), padding: b(), saturate: C(), scale: C(), sepia: _2(), skew: C(), space: b(), translate: b() }, classGroups: { aspect: [{ aspect: ["auto", "square", "video", l] }], container: ["container"], columns: [{ columns: [z] }], "break-after": [{ "break-after": ee2() }], "break-before": [{ "break-before": ee2() }], "break-inside": [{ "break-inside": ["auto", "avoid", "avoid-page", "avoid-column"] }], "box-decoration": [{ "box-decoration": ["slice", "clone"] }], box: [{ box: ["border", "content"] }], display: ["block", "inline-block", "inline", "flex", "inline-flex", "table", "inline-table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row-group", "table-row", "flow-root", "grid", "inline-grid", "contents", "list-item", "hidden"], float: [{ float: ["right", "left", "none", "start", "end"] }], clear: [{ clear: ["left", "right", "both", "none", "start", "end"] }], isolation: ["isolate", "isolation-auto"], "object-fit": [{ object: ["contain", "cover", "fill", "none", "scale-down"] }], "object-position": [{ object: [...J2(), l] }], overflow: [{ overflow: $() }], "overflow-x": [{ "overflow-x": $() }], "overflow-y": [{ "overflow-y": $() }], overscroll: [{ overscroll: H2() }], "overscroll-x": [{ "overscroll-x": H2() }], "overscroll-y": [{ "overscroll-y": H2() }], position: ["static", "fixed", "absolute", "relative", "sticky"], inset: [{ inset: [g] }], "inset-x": [{ "inset-x": [g] }], "inset-y": [{ "inset-y": [g] }], start: [{ start: [g] }], end: [{ end: [g] }], top: [{ top: [g] }], right: [{ right: [g] }], bottom: [{ bottom: [g] }], left: [{ left: [g] }], visibility: ["visible", "invisible", "collapse"], z: [{ z: ["auto", N, l] }], basis: [{ basis: D2() }], "flex-direction": [{ flex: ["row", "row-reverse", "col", "col-reverse"] }], "flex-wrap": [{ flex: ["wrap", "wrap-reverse", "nowrap"] }], flex: [{ flex: ["1", "auto", "initial", "none", l] }], grow: [{ grow: _2() }], shrink: [{ shrink: _2() }], order: [{ order: ["first", "last", "none", N, l] }], "grid-cols": [{ "grid-cols": [B] }], "col-start-end": [{ col: ["auto", { span: ["full", N, l] }, l] }], "col-start": [{ "col-start": G2() }], "col-end": [{ "col-end": G2() }], "grid-rows": [{ "grid-rows": [B] }], "row-start-end": [{ row: ["auto", { span: [N, l] }, l] }], "row-start": [{ "row-start": G2() }], "row-end": [{ "row-end": G2() }], "grid-flow": [{ "grid-flow": ["row", "col", "dense", "row-dense", "col-dense"] }], "auto-cols": [{ "auto-cols": ["auto", "min", "max", "fr", l] }], "auto-rows": [{ "auto-rows": ["auto", "min", "max", "fr", l] }], gap: [{ gap: [h2] }], "gap-x": [{ "gap-x": [h2] }], "gap-y": [{ "gap-y": [h2] }], "justify-content": [{ justify: ["normal", ...F2()] }], "justify-items": [{ "justify-items": ["start", "end", "center", "stretch"] }], "justify-self": [{ "justify-self": ["auto", "start", "end", "center", "stretch"] }], "align-content": [{ content: ["normal", ...F2(), "baseline"] }], "align-items": [{ items: ["start", "end", "center", "baseline", "stretch"] }], "align-self": [{ self: ["auto", "start", "end", "center", "stretch", "baseline"] }], "place-content": [{ "place-content": [...F2(), "baseline"] }], "place-items": [{ "place-items": ["start", "end", "center", "baseline", "stretch"] }], "place-self": [{ "place-self": ["auto", "start", "end", "center", "stretch"] }], p: [{ p: [w2] }], px: [{ px: [w2] }], py: [{ py: [w2] }], ps: [{ ps: [w2] }], pe: [{ pe: [w2] }], pt: [{ pt: [w2] }], pr: [{ pr: [w2] }], pb: [{ pb: [w2] }], pl: [{ pl: [w2] }], m: [{ m: [p] }], mx: [{ mx: [p] }], my: [{ my: [p] }], ms: [{ ms: [p] }], me: [{ me: [p] }], mt: [{ mt: [p] }], mr: [{ mr: [p] }], mb: [{ mb: [p] }], ml: [{ ml: [p] }], "space-x": [{ "space-x": [Z2] }], "space-x-reverse": ["space-x-reverse"], "space-y": [{ "space-y": [Z2] }], "space-y-reverse": ["space-y-reverse"], w: [{ w: ["auto", "min", "max", "fit", "svw", "lvw", "dvw", l, t] }], "min-w": [{ "min-w": [l, t, "min", "max", "fit"] }], "max-w": [{ "max-w": [l, t, "none", "full", "min", "max", "fit", "prose", { screen: [z] }, z] }], h: [{ h: [l, t, "auto", "min", "max", "fit", "svh", "lvh", "dvh"] }], "min-h": [{ "min-h": [l, t, "min", "max", "fit", "svh", "lvh", "dvh"] }], "max-h": [{ "max-h": [l, t, "min", "max", "fit", "svh", "lvh", "dvh"] }], size: [{ size: [l, t, "auto", "min", "max", "fit"] }], "font-size": [{ text: ["base", z, R] }], "font-smoothing": ["antialiased", "subpixel-antialiased"], "font-style": ["italic", "not-italic"], "font-weight": [{ font: ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black", U] }], "font-family": [{ font: [B] }], "fvn-normal": ["normal-nums"], "fvn-ordinal": ["ordinal"], "fvn-slashed-zero": ["slashed-zero"], "fvn-figure": ["lining-nums", "oldstyle-nums"], "fvn-spacing": ["proportional-nums", "tabular-nums"], "fvn-fraction": ["diagonal-fractions", "stacked-fractions"], tracking: [{ tracking: ["tighter", "tight", "normal", "wide", "wider", "widest", l] }], "line-clamp": [{ "line-clamp": ["none", P, U] }], leading: [{ leading: ["none", "tight", "snug", "normal", "relaxed", "loose", k, l] }], "list-image": [{ "list-image": ["none", l] }], "list-style-type": [{ list: ["none", "disc", "decimal", l] }], "list-style-position": [{ list: ["inside", "outside"] }], "placeholder-color": [{ placeholder: [e2] }], "placeholder-opacity": [{ "placeholder-opacity": [y] }], "text-alignment": [{ text: ["left", "center", "right", "justify", "start", "end"] }], "text-color": [{ text: [e2] }], "text-opacity": [{ "text-opacity": [y] }], "text-decoration": ["underline", "overline", "line-through", "no-underline"], "text-decoration-style": [{ decoration: [...j(), "wavy"] }], "text-decoration-thickness": [{ decoration: ["auto", "from-font", k, R] }], "underline-offset": [{ "underline-offset": ["auto", k, l] }], "text-decoration-color": [{ decoration: [e2] }], "text-transform": ["uppercase", "lowercase", "capitalize", "normal-case"], "text-overflow": ["truncate", "text-ellipsis", "text-clip"], "text-wrap": [{ text: ["wrap", "nowrap", "balance", "pretty"] }], indent: [{ indent: b() }], "vertical-align": [{ align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", l] }], whitespace: [{ whitespace: ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] }], break: [{ break: ["normal", "words", "all", "keep"] }], hyphens: [{ hyphens: ["none", "manual", "auto"] }], content: [{ content: ["none", l] }], "bg-attachment": [{ bg: ["fixed", "local", "scroll"] }], "bg-clip": [{ "bg-clip": ["border", "padding", "content", "text"] }], "bg-opacity": [{ "bg-opacity": [y] }], "bg-origin": [{ "bg-origin": ["border", "padding", "content"] }], "bg-position": [{ bg: [...J2(), Xe] }], "bg-repeat": [{ bg: ["no-repeat", { repeat: ["", "x", "y", "round", "space"] }] }], "bg-size": [{ bg: ["auto", "cover", "contain", Ue] }], "bg-image": [{ bg: ["none", { "gradient-to": ["t", "tr", "r", "br", "b", "bl", "l", "tl"] }, Ze] }], "bg-color": [{ bg: [e2] }], "gradient-from-pos": [{ from: [v] }], "gradient-via-pos": [{ via: [v] }], "gradient-to-pos": [{ to: [v] }], "gradient-from": [{ from: [S] }], "gradient-via": [{ via: [S] }], "gradient-to": [{ to: [S] }], rounded: [{ rounded: [n] }], "rounded-s": [{ "rounded-s": [n] }], "rounded-e": [{ "rounded-e": [n] }], "rounded-t": [{ "rounded-t": [n] }], "rounded-r": [{ "rounded-r": [n] }], "rounded-b": [{ "rounded-b": [n] }], "rounded-l": [{ "rounded-l": [n] }], "rounded-ss": [{ "rounded-ss": [n] }], "rounded-se": [{ "rounded-se": [n] }], "rounded-ee": [{ "rounded-ee": [n] }], "rounded-es": [{ "rounded-es": [n] }], "rounded-tl": [{ "rounded-tl": [n] }], "rounded-tr": [{ "rounded-tr": [n] }], "rounded-br": [{ "rounded-br": [n] }], "rounded-bl": [{ "rounded-bl": [n] }], "border-w": [{ border: [i] }], "border-w-x": [{ "border-x": [i] }], "border-w-y": [{ "border-y": [i] }], "border-w-s": [{ "border-s": [i] }], "border-w-e": [{ "border-e": [i] }], "border-w-t": [{ "border-t": [i] }], "border-w-r": [{ "border-r": [i] }], "border-w-b": [{ "border-b": [i] }], "border-w-l": [{ "border-l": [i] }], "border-opacity": [{ "border-opacity": [y] }], "border-style": [{ border: [...j(), "hidden"] }], "divide-x": [{ "divide-x": [i] }], "divide-x-reverse": ["divide-x-reverse"], "divide-y": [{ "divide-y": [i] }], "divide-y-reverse": ["divide-y-reverse"], "divide-opacity": [{ "divide-opacity": [y] }], "divide-style": [{ divide: j() }], "border-color": [{ border: [s] }], "border-color-x": [{ "border-x": [s] }], "border-color-y": [{ "border-y": [s] }], "border-color-s": [{ "border-s": [s] }], "border-color-e": [{ "border-e": [s] }], "border-color-t": [{ "border-t": [s] }], "border-color-r": [{ "border-r": [s] }], "border-color-b": [{ "border-b": [s] }], "border-color-l": [{ "border-l": [s] }], "divide-color": [{ divide: [s] }], "outline-style": [{ outline: ["", ...j()] }], "outline-offset": [{ "outline-offset": [k, l] }], "outline-w": [{ outline: [k, R] }], "outline-color": [{ outline: [e2] }], "ring-w": [{ ring: Y() }], "ring-w-inset": ["ring-inset"], "ring-color": [{ ring: [e2] }], "ring-opacity": [{ "ring-opacity": [y] }], "ring-offset-w": [{ "ring-offset": [k, R] }], "ring-offset-color": [{ "ring-offset": [e2] }], shadow: [{ shadow: ["", "inner", "none", z, qe] }], "shadow-color": [{ shadow: [B] }], opacity: [{ opacity: [y] }], "mix-blend": [{ "mix-blend": [...Q2(), "plus-lighter", "plus-darker"] }], "bg-blend": [{ "bg-blend": Q2() }], filter: [{ filter: ["", "none"] }], blur: [{ blur: [r] }], brightness: [{ brightness: [o] }], contrast: [{ contrast: [d] }], "drop-shadow": [{ "drop-shadow": ["", "none", z, l] }], grayscale: [{ grayscale: [c] }], "hue-rotate": [{ "hue-rotate": [u] }], invert: [{ invert: [m] }], saturate: [{ saturate: [T] }], sepia: [{ sepia: [V3] }], "backdrop-filter": [{ "backdrop-filter": ["", "none"] }], "backdrop-blur": [{ "backdrop-blur": [r] }], "backdrop-brightness": [{ "backdrop-brightness": [o] }], "backdrop-contrast": [{ "backdrop-contrast": [d] }], "backdrop-grayscale": [{ "backdrop-grayscale": [c] }], "backdrop-hue-rotate": [{ "backdrop-hue-rotate": [u] }], "backdrop-invert": [{ "backdrop-invert": [m] }], "backdrop-opacity": [{ "backdrop-opacity": [y] }], "backdrop-saturate": [{ "backdrop-saturate": [T] }], "backdrop-sepia": [{ "backdrop-sepia": [V3] }], "border-collapse": [{ border: ["collapse", "separate"] }], "border-spacing": [{ "border-spacing": [a] }], "border-spacing-x": [{ "border-spacing-x": [a] }], "border-spacing-y": [{ "border-spacing-y": [a] }], "table-layout": [{ table: ["auto", "fixed"] }], caption: [{ caption: ["top", "bottom"] }], transition: [{ transition: ["none", "all", "", "colors", "opacity", "shadow", "transform", l] }], duration: [{ duration: C() }], ease: [{ ease: ["linear", "in", "out", "in-out", l] }], delay: [{ delay: C() }], animate: [{ animate: ["none", "spin", "ping", "pulse", "bounce", l] }], transform: [{ transform: ["", "gpu", "none"] }], scale: [{ scale: [A2] }], "scale-x": [{ "scale-x": [A2] }], "scale-y": [{ "scale-y": [A2] }], rotate: [{ rotate: [N, l] }], "translate-x": [{ "translate-x": [q2] }], "translate-y": [{ "translate-y": [q2] }], "skew-x": [{ "skew-x": [K2] }], "skew-y": [{ "skew-y": [K2] }], "transform-origin": [{ origin: ["center", "top", "top-right", "right", "bottom-right", "bottom", "bottom-left", "left", "top-left", l] }], accent: [{ accent: ["auto", e2] }], appearance: [{ appearance: ["none", "auto"] }], cursor: [{ cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", l] }], "caret-color": [{ caret: [e2] }], "pointer-events": [{ "pointer-events": ["none", "auto"] }], resize: [{ resize: ["none", "y", "x", ""] }], "scroll-behavior": [{ scroll: ["auto", "smooth"] }], "scroll-m": [{ "scroll-m": b() }], "scroll-mx": [{ "scroll-mx": b() }], "scroll-my": [{ "scroll-my": b() }], "scroll-ms": [{ "scroll-ms": b() }], "scroll-me": [{ "scroll-me": b() }], "scroll-mt": [{ "scroll-mt": b() }], "scroll-mr": [{ "scroll-mr": b() }], "scroll-mb": [{ "scroll-mb": b() }], "scroll-ml": [{ "scroll-ml": b() }], "scroll-p": [{ "scroll-p": b() }], "scroll-px": [{ "scroll-px": b() }], "scroll-py": [{ "scroll-py": b() }], "scroll-ps": [{ "scroll-ps": b() }], "scroll-pe": [{ "scroll-pe": b() }], "scroll-pt": [{ "scroll-pt": b() }], "scroll-pr": [{ "scroll-pr": b() }], "scroll-pb": [{ "scroll-pb": b() }], "scroll-pl": [{ "scroll-pl": b() }], "snap-align": [{ snap: ["start", "end", "center", "align-none"] }], "snap-stop": [{ snap: ["normal", "always"] }], "snap-type": [{ snap: ["none", "x", "y", "both"] }], "snap-strictness": [{ snap: ["mandatory", "proximity"] }], touch: [{ touch: ["auto", "none", "manipulation"] }], "touch-x": [{ "touch-pan": ["x", "left", "right"] }], "touch-y": [{ "touch-pan": ["y", "up", "down"] }], "touch-pz": ["touch-pinch-zoom"], select: [{ select: ["none", "text", "all", "auto"] }], "will-change": [{ "will-change": ["auto", "scroll", "contents", "transform", l] }], fill: [{ fill: [e2, "none"] }], "stroke-w": [{ stroke: [k, R, U] }], stroke: [{ stroke: [e2, "none"] }], sr: ["sr-only", "not-sr-only"], "forced-color-adjust": [{ "forced-color-adjust": ["auto", "none"] }] }, conflictingClassGroups: { overflow: ["overflow-x", "overflow-y"], overscroll: ["overscroll-x", "overscroll-y"], inset: ["inset-x", "inset-y", "start", "end", "top", "right", "bottom", "left"], "inset-x": ["right", "left"], "inset-y": ["top", "bottom"], flex: ["basis", "grow", "shrink"], gap: ["gap-x", "gap-y"], p: ["px", "py", "ps", "pe", "pt", "pr", "pb", "pl"], px: ["pr", "pl"], py: ["pt", "pb"], m: ["mx", "my", "ms", "me", "mt", "mr", "mb", "ml"], mx: ["mr", "ml"], my: ["mt", "mb"], size: ["w", "h"], "font-size": ["leading"], "fvn-normal": ["fvn-ordinal", "fvn-slashed-zero", "fvn-figure", "fvn-spacing", "fvn-fraction"], "fvn-ordinal": ["fvn-normal"], "fvn-slashed-zero": ["fvn-normal"], "fvn-figure": ["fvn-normal"], "fvn-spacing": ["fvn-normal"], "fvn-fraction": ["fvn-normal"], "line-clamp": ["display", "overflow"], rounded: ["rounded-s", "rounded-e", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-ss", "rounded-se", "rounded-ee", "rounded-es", "rounded-tl", "rounded-tr", "rounded-br", "rounded-bl"], "rounded-s": ["rounded-ss", "rounded-es"], "rounded-e": ["rounded-se", "rounded-ee"], "rounded-t": ["rounded-tl", "rounded-tr"], "rounded-r": ["rounded-tr", "rounded-br"], "rounded-b": ["rounded-br", "rounded-bl"], "rounded-l": ["rounded-tl", "rounded-bl"], "border-spacing": ["border-spacing-x", "border-spacing-y"], "border-w": ["border-w-s", "border-w-e", "border-w-t", "border-w-r", "border-w-b", "border-w-l"], "border-w-x": ["border-w-r", "border-w-l"], "border-w-y": ["border-w-t", "border-w-b"], "border-color": ["border-color-s", "border-color-e", "border-color-t", "border-color-r", "border-color-b", "border-color-l"], "border-color-x": ["border-color-r", "border-color-l"], "border-color-y": ["border-color-t", "border-color-b"], "scroll-m": ["scroll-mx", "scroll-my", "scroll-ms", "scroll-me", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"], "scroll-mx": ["scroll-mr", "scroll-ml"], "scroll-my": ["scroll-mt", "scroll-mb"], "scroll-p": ["scroll-px", "scroll-py", "scroll-ps", "scroll-pe", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"], "scroll-px": ["scroll-pr", "scroll-pl"], "scroll-py": ["scroll-pt", "scroll-pb"], touch: ["touch-x", "touch-y", "touch-pz"], "touch-x": ["touch"], "touch-y": ["touch"], "touch-pz": ["touch"] }, conflictingClassGroupModifiers: { "font-size": ["leading"] } };
   };
   var et = (e2, { cacheSize: t, prefix: r, separator: o, experimentalParseClassName: s, extend: n = {}, override: a = {} }) => {
     I(e2, "cacheSize", t), I(e2, "prefix", r), I(e2, "separator", o), I(e2, "experimentalParseClassName", s);
@@ -18782,6 +18782,27 @@ ${tableHtml(data2)}
   var SESSION_KEY = "tut.session.v1";
   var CACHE_KEY = "tut.cache.v1";
   var OFFLINE = "\u0644\u0627 \u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u062E\u0627\u062F\u0645. \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A \u0645\u062D\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0647\u0627\u062A\u0641 \u0641\u0642\u0637 \u062D\u062A\u0649 \u064A\u0639\u0648\u062F \u0627\u0644\u0627\u062A\u0635\u0627\u0644.";
+  var DEFAULT_SUBJECT_NAME = "\u0645\u0627\u062F\u0629";
+  var V2 = "institution/v2";
+  function migrateToSubjects(cloud) {
+    const subjects = {};
+    const students = {};
+    const marks = {};
+    const exams = {};
+    LEVELS.forEach((level) => {
+      const list = cloud.students && cloud.students[level.id] || {};
+      const rowMarks = cloud.marks && cloud.marks[level.id] || {};
+      const maxes = cloud.exams ? cloud.exams[level.id] : void 0;
+      const names = Object.keys(list);
+      if (names.length === 0) return;
+      const id2 = "main";
+      subjects[level.id] = { [id2]: { name: DEFAULT_SUBJECT_NAME, order: 1 } };
+      students[level.id] = { [id2]: list };
+      marks[level.id] = { [id2]: rowMarks };
+      if (Array.isArray(maxes)) exams[level.id] = { [id2]: maxes };
+    });
+    return { subjects, students, marks, exams, meta: { migratedFrom: "flat", at: Date.now() } };
+  }
   function store(key, value) {
     try {
       if (value === void 0) return window.localStorage.getItem(key);
@@ -18792,11 +18813,7 @@ ${tableHtml(data2)}
     }
   }
   function emptyLevels() {
-    const out = {};
-    LEVELS.forEach((level) => {
-      out[level.id] = EMPTY_LEVEL;
-    });
-    return out;
+    return {};
   }
   function readCache() {
     const raw = store(CACHE_KEY);
@@ -18805,8 +18822,8 @@ ${tableHtml(data2)}
       const parsed = JSON.parse(raw);
       const levels = parsed && parsed.levels ? parsed.levels : {};
       const out = {};
-      LEVELS.forEach((level) => {
-        out[level.id] = normalize(levels[level.id]);
+      Object.keys(levels).forEach((key) => {
+        out[key] = normalize(levels[key]);
       });
       return out;
     } catch {
@@ -18887,30 +18904,40 @@ ${tableHtml(data2)}
     if (!res.ok) throw new Error(`${method} ${path} ${res.status}`);
     return res;
   }
-  function fromCloud(cloud) {
-    const out = {};
+  function fromCloud(v2) {
+    const data2 = {};
+    const subjects = {};
     LEVELS.forEach((level) => {
-      const students = cloud && cloud.students && cloud.students[level.id] || {};
-      const marks = cloud && cloud.marks && cloud.marks[level.id] || {};
-      const saved = cloud && cloud.exams ? cloud.exams[level.id] : void 0;
-      const mx = Array.isArray(saved) && saved.length >= 3 ? saved.slice(0, 12).map((value) => Number(value) > 0 ? Number(value) : 20) : [20, 20, 20];
-      const next = { id: [], n: [], a: [], m: [], h: [], e: [], mx };
-      Object.keys(students).sort().forEach((sid) => {
-        const student = students[sid] || {};
-        const row = mx.map((max, exam) => {
-          const value = Number(marks[sid] ? marks[sid][String(exam)] : NaN);
-          return Number.isFinite(value) && value >= 0 ? Math.min(max, Math.round(value)) : -1;
+      const registry = v2 && v2.subjects && v2.subjects[level.id] || {};
+      const list = Object.keys(registry).map((id2, index) => ({
+        id: id2,
+        name: String(registry[id2] && registry[id2].name || DEFAULT_SUBJECT_NAME),
+        order: Number(registry[id2] && registry[id2].order || index + 1)
+      })).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
+      subjects[level.id] = list;
+      list.forEach((subject) => {
+        const students = v2 && v2.students && v2.students[level.id] && v2.students[level.id][subject.id] || {};
+        const marks = v2 && v2.marks && v2.marks[level.id] && v2.marks[level.id][subject.id] || {};
+        const saved = v2 && v2.exams && v2.exams[level.id] ? v2.exams[level.id][subject.id] : void 0;
+        const mx = Array.isArray(saved) && saved.length >= 3 ? saved.slice(0, 12).map((value) => Number(value) > 0 ? Number(value) : 20) : [20, 20, 20];
+        const next = { id: [], n: [], a: [], m: [], h: [], e: [], mx };
+        Object.keys(students).sort().forEach((sid) => {
+          const student = students[sid] || {};
+          const row = mx.map((max, exam) => {
+            const value = Number(marks[sid] ? marks[sid][String(exam)] : NaN);
+            return Number.isFinite(value) && value >= 0 ? Math.min(max, Math.round(value)) : -1;
+          });
+          next.id.push(sid);
+          next.n.push(String(student.name || ""));
+          next.a.push(Number(student.a) === 1 ? 1 : 0);
+          next.m.push(Math.max(0, Math.min(99, Math.floor(Number(student.m) || 0))));
+          next.h.push(Number(student.h) === 1 ? 1 : 0);
+          next.e.push(row);
         });
-        next.id.push(sid);
-        next.n.push(String(student.name || ""));
-        next.a.push(Number(student.a) === 1 ? 1 : 0);
-        next.m.push(Math.max(0, Math.min(99, Math.floor(Number(student.m) || 0))));
-        next.h.push(Number(student.h) === 1 ? 1 : 0);
-        next.e.push(row);
+        data2[`${level.id}/${subject.id}`] = next;
       });
-      out[level.id] = next;
     });
-    return out;
+    return { data: data2, subjects };
   }
   async function pushLevel(levelId, before, after) {
     const jobs = [];
@@ -18925,36 +18952,37 @@ ${tableHtml(data2)}
         h: after.h[index]
       };
       if (was === void 0) {
-        jobs.push(call(`institution/students/${levelId}/${sid}`, "PUT", student));
+        jobs.push(call(`${V2}/students/${levelId}/${sid}`, "PUT", student));
         const marks = {};
         after.e[index].forEach((mark, exam) => {
           if (mark >= 0) marks[String(exam)] = mark;
         });
-        if (Object.keys(marks).length > 0) jobs.push(call(`institution/marks/${levelId}/${sid}`, "PUT", marks));
+        if (Object.keys(marks).length > 0) jobs.push(call(`${V2}/marks/${levelId}/${sid}`, "PUT", marks));
         return;
       }
       const changed = after.n[index] !== before.n[was] || after.a[index] !== before.a[was] || after.m[index] !== before.m[was] || after.h[index] !== before.h[was];
-      if (changed) jobs.push(call(`institution/students/${levelId}/${sid}`, "PUT", student));
+      if (changed) jobs.push(call(`${V2}/students/${levelId}/${sid}`, "PUT", student));
       after.e[index].forEach((mark, exam) => {
         const old = before.e[was] ? before.e[was][exam] : -1;
         if (mark === old) return;
-        if (mark < 0) jobs.push(call(`institution/marks/${levelId}/${sid}/${exam}`, "DELETE"));
-        else jobs.push(call(`institution/marks/${levelId}/${sid}/${exam}`, "PUT", mark));
+        if (mark < 0) jobs.push(call(`${V2}/marks/${levelId}/${sid}/${exam}`, "DELETE"));
+        else jobs.push(call(`${V2}/marks/${levelId}/${sid}/${exam}`, "PUT", mark));
       });
     });
     before.id.forEach((sid) => {
       if (after.id.indexOf(sid) >= 0) return;
-      jobs.push(call(`institution/students/${levelId}/${sid}`, "DELETE"));
-      jobs.push(call(`institution/marks/${levelId}/${sid}`, "DELETE"));
+      jobs.push(call(`${V2}/students/${levelId}/${sid}`, "DELETE"));
+      jobs.push(call(`${V2}/marks/${levelId}/${sid}`, "DELETE"));
     });
     if ((before.mx || []).join(",") !== (after.mx || []).join(",")) {
-      jobs.push(call(`institution/exams/${levelId}`, "PUT", after.mx));
+      jobs.push(call(`${V2}/exams/${levelId}`, "PUT", after.mx));
     }
     if (jobs.length === 0) return;
     await Promise.all(jobs);
   }
   function useLevelStore() {
     const [data2, setData] = React13.useState(() => readCache() || emptyLevels());
+    const [subjects, setSubjects] = React13.useState({});
     const [ready, setReady] = React13.useState(() => readCache() !== null);
     const [message, setMessage] = React13.useState("");
     const [unlocked, setUnlocked] = React13.useState(false);
@@ -18964,10 +18992,16 @@ ${tableHtml(data2)}
     const load = React13.useCallback(async () => {
       try {
         const res = await call("institution", "GET");
-        const cloud = await res.json();
-        const next = fromCloud(cloud);
-        setData(next);
-        writeCache(next);
+        let cloud = await res.json();
+        if (!cloud || !cloud.v2) {
+          const migrated = migrateToSubjects(cloud || {});
+          await call(V2, "PUT", migrated);
+          cloud = { ...cloud || {}, v2: migrated };
+        }
+        const built = fromCloud(cloud.v2);
+        setData(built.data);
+        setSubjects(built.subjects);
+        writeCache(built.data);
         setReady(true);
         setMessage("");
       } catch (error) {
@@ -18997,14 +19031,61 @@ ${tableHtml(data2)}
         live = false;
       };
     }, [load]);
-    const set = React13.useCallback((id2, next) => {
+    const set = React13.useCallback((key, next) => {
       setData((current) => {
-        const before = current[id2] || EMPTY_LEVEL;
-        const merged = { ...current, [id2]: next };
+        const before = current[key] || EMPTY_LEVEL;
+        const merged = { ...current, [key]: next };
         writeCache(merged);
-        pushLevel(id2, before, next).then(() => setMessage("")).catch(() => setMessage(OFFLINE));
+        pushLevel(key, before, next).then(() => setMessage("")).catch(() => setMessage(OFFLINE));
         return merged;
       });
+    }, []);
+    const addSubject = React13.useCallback(async (levelId, name) => {
+      const clean = name.trim();
+      if (!clean) return null;
+      const subject = { id: newId(), name: clean, order: Date.now() };
+      try {
+        await call(`${V2}/subjects/${levelId}/${subject.id}`, "PUT", { name: subject.name, order: subject.order });
+      } catch {
+        setMessage(OFFLINE);
+        return null;
+      }
+      setSubjects((current) => ({ ...current, [levelId]: [...current[levelId] || [], subject] }));
+      setData((current) => ({ ...current, [`${levelId}/${subject.id}`]: EMPTY_LEVEL }));
+      return subject;
+    }, []);
+    const renameSubject = React13.useCallback(async (levelId, subjectId, name) => {
+      const clean = name.trim();
+      if (!clean) return;
+      const current = subjects[levelId] || [];
+      const found = current.find((item) => item.id === subjectId);
+      if (!found) return;
+      setSubjects((all) => ({
+        ...all,
+        [levelId]: (all[levelId] || []).map((item) => item.id === subjectId ? { ...item, name: clean } : item)
+      }));
+      try {
+        await call(`${V2}/subjects/${levelId}/${subjectId}`, "PUT", { name: clean, order: found.order });
+      } catch {
+        setMessage(OFFLINE);
+      }
+    }, [subjects]);
+    const removeSubject = React13.useCallback(async (levelId, subjectId) => {
+      setSubjects((all) => ({ ...all, [levelId]: (all[levelId] || []).filter((item) => item.id !== subjectId) }));
+      setData((current) => {
+        const next = { ...current };
+        delete next[`${levelId}/${subjectId}`];
+        writeCache(next);
+        return next;
+      });
+      try {
+        await call(`${V2}/subjects/${levelId}/${subjectId}`, "DELETE");
+        await call(`${V2}/students/${levelId}/${subjectId}`, "DELETE");
+        await call(`${V2}/marks/${levelId}/${subjectId}`, "DELETE");
+        await call(`${V2}/exams/${levelId}/${subjectId}`, "DELETE");
+      } catch {
+        setMessage(OFFLINE);
+      }
     }, []);
     const unlock = React13.useCallback(async (value, remember) => {
       try {
@@ -19029,11 +19110,12 @@ ${tableHtml(data2)}
       setUnlocked(false);
       setChecking(false);
     }, []);
-    return { data: data2, ready, message, unlocked, checking, expired, remembered, unlock, forget, set };
+    return { data: data2, subjects, ready, message, unlocked, checking, expired, remembered, unlock, forget, set, addSubject, renameSubject, removeSubject };
   }
 
   // src/App.tsx
   var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+  var StoreContext = import_react30.default.createContext(null);
   function Icon({ name }) {
     const paths = {
       absences: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
@@ -19097,7 +19179,33 @@ ${tableHtml(data2)}
       }
     );
   }
-  var StoreContext = import_react30.default.createContext(null);
+  var NavContext = import_react30.default.createContext({
+    selection: { levelId: "", subjectId: "" },
+    choose: () => {
+    }
+  });
+  function useNav() {
+    return import_react30.default.useContext(NavContext);
+  }
+  function useChosen() {
+    const store2 = useStore();
+    const { selection } = useNav();
+    const level = LEVELS.find((item) => item.id === selection.levelId) || null;
+    const subjects = level ? store2.subjects[level.id] || [] : [];
+    const subject = subjects.find((item) => item.id === selection.subjectId) || null;
+    return { level, subject, subjects };
+  }
+  function LevelModules({ current }) {
+    const tabs = [
+      { kind: "absences", to: "/absences", label: "\u0627\u0644\u063A\u064A\u0627\u0628" },
+      { kind: "marks", to: "/marks", label: "\u0627\u0644\u0646\u0642\u0637" },
+      { kind: "mistakes", to: "/mistakes", label: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621" }
+    ];
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("nav", { className: "tut-modtabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0627\u062F\u0629", children: tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavLink, { to: tab.to, className: tab.kind === current ? "is-on" : void 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: tab.kind }),
+      tab.label
+    ] }, tab.kind)) });
+  }
   function useStore() {
     const store2 = import_react30.default.useContext(StoreContext);
     if (!store2) throw new Error("missing store");
@@ -19119,6 +19227,7 @@ ${tableHtml(data2)}
   }
   function Menu() {
     const store2 = useStore();
+    const { choose } = useNav();
     const [confirmForget, setConfirmForget] = import_react30.default.useState(false);
     const when = dateLabel(/* @__PURE__ */ new Date());
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
@@ -19130,7 +19239,7 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-go", "aria-hidden": "true", children: "\u2039" })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-home-hint", children: "\u0627\u0644\u0645\u0631\u062C\u0648 \u0627\u0644\u062F\u062E\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0644\u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0646\u0642\u0637 \u0623\u0648 \u0627\u0644\u0623\u062E\u0637\u0627\u0621 \u0623\u0648 \u0627\u0644\u063A\u064A\u0627\u0628" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, data: store2.data[level.id], to: `/absences/${level.id}`, meta: "students" }, level.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, count: (store2.subjects[level.id] || []).length, to: "/level", onOpen: () => choose(level.id) }, level.id)) }),
       store2.remembered ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-foot tut-forget", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirmForget ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
@@ -19143,10 +19252,9 @@ ${tableHtml(data2)}
       ] }) : null
     ] });
   }
-  function LevelRow({ level, data: data2, to, meta: mode }) {
-    const students = data2.n.length;
-    const meta = students > 0 ? studentsLabel(students) : "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F";
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to, className: "tut-level", children: [
+  function LevelRow({ level, count, to, onOpen }) {
+    const meta = count > 0 ? `${count} ${count === 1 ? "\u0645\u0627\u062F\u0629" : "\u0645\u0648\u0627\u062F"}` : "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F";
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to, className: "tut-level", onClick: onOpen, children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-level-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-name", children: level.name }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-meta", children: meta })
@@ -19154,123 +19262,22 @@ ${tableHtml(data2)}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-go", "aria-hidden": "true", children: "\u2039" })
     ] });
   }
-  function LevelModules({ level, current }) {
-    const tabs = [
-      { kind: "absences", to: `/absences/${level.id}`, label: "\u0627\u0644\u063A\u064A\u0627\u0628" },
-      { kind: "marks", to: `/marks/${level.id}`, label: "\u0627\u0644\u0646\u0642\u0637" },
-      { kind: "mistakes", to: `/mistakes/${level.id}`, label: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621" }
-    ];
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("nav", { className: "tut-modtabs", "aria-label": "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", children: tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavLink, { to: tab.to, className: tab.kind === current ? "is-on" : void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: tab.kind }),
-      tab.label
-    ] }, tab.kind)) });
-  }
-  function RosterSection({ level, data: data2, commit }) {
-    const [draft, setDraft] = import_react30.default.useState("");
-    const [editing, setEditing] = import_react30.default.useState(null);
-    const [nameDraft, setNameDraft] = import_react30.default.useState("");
-    const [confirmRemove, setConfirmRemove] = import_react30.default.useState(null);
-    const addNames = () => {
-      const parts = draft.split(/[\n,،;]+/).map((part) => part.trim()).filter(Boolean);
-      if (parts.length === 0) return;
-      commit({
-        id: [...data2.id, ...parts.map(() => newId())],
-        n: [...data2.n, ...parts],
-        a: [...data2.a, ...parts.map(() => 0)],
-        m: [...data2.m, ...parts.map(() => 0)],
-        h: [...data2.h, ...parts.map(() => 0)],
-        e: [...data2.e, ...parts.map(() => data2.mx.map(() => -1))],
-        mx: data2.mx
-      });
-      setDraft("");
-    };
-    const rename = (index, value) => {
-      setEditing(null);
-      const next = value.trim();
-      if (!next || next === data2.n[index]) return;
-      const n = data2.n.slice();
-      n[index] = next;
-      commit({ ...data2, n });
-    };
-    const removeAt = (index) => {
-      setConfirmRemove(null);
-      commit({
-        id: data2.id.filter((_2, at3) => at3 !== index),
-        n: data2.n.filter((_2, at3) => at3 !== index),
-        a: data2.a.filter((_2, at3) => at3 !== index),
-        m: data2.m.filter((_2, at3) => at3 !== index),
-        h: data2.h.filter((_2, at3) => at3 !== index),
-        e: data2.e.filter((_2, at3) => at3 !== index),
-        mx: data2.mx
-      });
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0625\u0636\u0627\u0641\u0629 \u062A\u0644\u0645\u064A\u0630" }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-          "textarea",
-          {
-            className: "file-field tut-textarea",
-            rows: 2,
-            value: draft,
-            placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u0645 \u0647\u0646\u0627",
-            onChange: (event) => setDraft(event.target.value),
-            onKeyDown: (event) => {
-              if (event.key === "Enter" && !event.shiftKey) {
-                event.preventDefault();
-                addNames();
-              }
-            }
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: addNames, children: "\u0625\u0636\u0627\u0641\u0629" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0633\u0645 \u0648\u0627\u062D\u062F \u0623\u0648 \u0642\u0627\u0626\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: \u0643\u0644 \u0627\u0633\u0645 \u0641\u064A \u0633\u0637\u0631 \u0623\u0648 \u0628\u064A\u0646\u0647\u0627 \u0641\u0627\u0635\u0644\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0627\u0633\u0645 \u0644\u062A\u0639\u062F\u064A\u0644\u0647." }),
-      data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-empty", children: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0636\u063A\u0637 \u0625\u0636\u0627\u0641\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-names", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-roster-row", children: [
-        editing === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-          "input",
-          {
-            className: "file-field tut-roster-input",
-            value: nameDraft,
-            autoFocus: true,
-            onChange: (event) => setNameDraft(event.target.value),
-            onBlur: () => rename(index, nameDraft),
-            onKeyDown: (event) => {
-              if (event.key === "Enter") rename(index, nameDraft);
-              if (event.key === "Escape") setEditing(null);
-            }
-          }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-roster-name", onClick: () => {
-          setEditing(index);
-          setNameDraft(name);
-        }, children: name }),
-        confirmRemove === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-roster-confirm", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini tut-danger", onClick: () => removeAt(index), children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(null), children: "\u0625\u0644\u063A\u0627\u0621" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(index), children: "\u062D\u0630\u0641" })
-      ] }, `${index}-${name}`)) }),
-      confirmRemove !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Zo, { children: [
-        "\u062D\u0630\u0641 ",
-        data2.n[confirmRemove],
-        " \u064A\u0632\u064A\u0644 \u0627\u0633\u0645\u0647 \u0648\u0646\u0642\u0637\u0647 \u0648\u063A\u064A\u0627\u0628\u0647 \u0648\u0623\u062E\u0637\u0627\u0621\u0647 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649."
-      ] }) : null
-    ] });
-  }
-  function AbsenceScreen({ level }) {
+  function AbsenceScreen({ level, subject }) {
     const store2 = useStore();
-    const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
+    const key = `${level.id}/${subject.id}`;
+    const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const [confirm, setConfirm] = import_react30.default.useState(false);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const absent = absentCount(data2);
-    const commit = (next) => store2.set(level.id, next);
+    const commit = (next) => store2.set(key, next);
     const toggle = (index) => {
       const a = data2.a.slice();
       a[index] = a[index] ? 0 : 1;
       commit({ ...data2, a });
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u063A\u064A\u0627\u0628", title: level.name, fact: when }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "absences" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/level", kicker: "\u0627\u0644\u063A\u064A\u0627\u0628", title: `${level.name} \xB7 ${subject.name}`, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { current: "absences" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         " \xB7 ",
@@ -19280,10 +19287,7 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { className: "tut-primary", to: `/absences/${level.id}/list`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "list" }),
-          "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628"
-        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/absences/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-arows", children: data2.n.map((name, index) => {
           const isAbsent = data2.a[index] === 1;
           return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
@@ -19302,10 +19306,7 @@ ${tableHtml(data2)}
           );
         }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "options" }),
-        "\u062E\u064A\u0627\u0631\u0627\u062A"
-      ] }), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
             commit({ ...data2, a: data2.n.map(() => 0) });
@@ -19317,13 +19318,14 @@ ${tableHtml(data2)}
       ] })
     ] });
   }
-  function MistakesScreen({ level }) {
+  function MistakesScreen({ level, subject }) {
     const store2 = useStore();
-    const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
+    const key = `${level.id}/${subject.id}`;
+    const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const [confirm, setConfirm] = import_react30.default.useState(false);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const flagged = mistakesRanked(data2).length;
-    const commit = (next) => store2.set(level.id, next);
+    const commit = (next) => store2.set(key, next);
     const step = (index, delta) => {
       const m = data2.m.slice();
       const next = (m[index] ?? 0) + delta;
@@ -19338,8 +19340,8 @@ ${tableHtml(data2)}
       commit({ ...data2, h: h2, m });
     };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/mistakes", kicker: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621", title: level.name, fact: when }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "mistakes" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/level", kicker: "\u0627\u0644\u0623\u062E\u0637\u0627\u0621", title: `${level.name} \xB7 ${subject.name}`, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { current: "mistakes" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         flagged > 0 ? ` \xB7 ${flagged} \u0644\u062F\u064A\u0647\u0645 \u0623\u062E\u0637\u0627\u0621 \xB7 ${mistakesLabel(mistakesTotal(data2))}` : " \xB7 \u0644\u0627 \u0623\u062E\u0637\u0627\u0621",
@@ -19349,10 +19351,7 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { className: "tut-primary", to: `/mistakes/${level.id}/list`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "alerts" }),
-          "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621"
-        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/mistakes/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-mrows", children: data2.n.map((name, index) => {
           const notMemorised = data2.h[index] === 1;
           const count = data2.m[index] ?? 0;
@@ -19398,10 +19397,7 @@ ${tableHtml(data2)}
           ] }, `${index}-${name}`);
         }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "options" }),
-        "\u062E\u064A\u0627\u0631\u0627\u062A"
-      ] }), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
             commit({ ...data2, m: data2.n.map(() => 0), h: data2.n.map(() => 0) });
@@ -19413,14 +19409,15 @@ ${tableHtml(data2)}
       ] })
     ] });
   }
-  function MarksScreen({ level }) {
+  function MarksScreen({ level, subject }) {
     const store2 = useStore();
-    const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
+    const key = `${level.id}/${subject.id}`;
+    const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const [confirmRemove, setConfirmRemove] = import_react30.default.useState(false);
     const [removing, setRemoving] = import_react30.default.useState(null);
     const when = dateLabel(/* @__PURE__ */ new Date());
     const marked = markedStudents(data2);
-    const commit = (next) => store2.set(level.id, next);
+    const commit = (next) => store2.set(key, next);
     const exams = data2.mx;
     const setMark = (index, exam, value) => {
       const e2 = data2.e.map((row, at3) => at3 === index ? row.map((mark, slot) => slot === exam ? value : mark) : row);
@@ -19456,8 +19453,8 @@ ${tableHtml(data2)}
     const lastExam = exams.length - 1;
     const lastHasMarks = data2.e.some((row) => (row[lastExam] ?? -1) >= 0);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/marks", kicker: "\u0627\u0644\u0646\u0642\u0637", title: level.name, fact: when }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { level, current: "marks" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/level", kicker: "\u0627\u0644\u0646\u0642\u0637", title: `${level.name} \xB7 ${subject.name}`, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelModules, { current: "marks" }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         " \xB7 ",
@@ -19467,10 +19464,7 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "exams" }),
-          "\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A"
-        ] }), heading: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A", heading: true, children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-exams", children: exams.map((max, exam) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-exam", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-exam-name", children: examLabel(exam) }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-exam-tools", children: [
@@ -19523,10 +19517,7 @@ ${tableHtml(data2)}
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0644\u0643\u0644 \u0627\u0645\u062A\u062D\u0627\u0646\u060C \u0648\u064A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629. \u062D\u0630\u0641 \u0622\u062E\u0631 \u0627\u0645\u062A\u062D\u0627\u0646 \u064A\u0632\u064A\u0644 \u0646\u0642\u0637\u062A\u0647 \u0645\u0646 \u0643\u0644 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630\u060C \u0648\u062A\u0642\u0644\u064A\u0635 \u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u064A\u0642\u0644\u0651\u0635 \u0627\u0644\u0646\u0642\u0637 \u0627\u0644\u062A\u064A \u062A\u0641\u0648\u0642\u0647." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { className: "tut-primary", to: `/marks/${level.id}/list`, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "table" }),
-          "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637"
-        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/marks/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krows", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-krow", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-krow-name", children: name }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krow-fields", children: exams.map((max, exam) => {
@@ -19563,31 +19554,29 @@ ${tableHtml(data2)}
           }) })
         ] }, `${index}-${name}`)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "options" }),
-        "\u062E\u064A\u0627\u0631\u0627\u062A"
-      ] }), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u0646\u0642\u0637 \u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u062D\u062A\u0649 \u062A\u063A\u064A\u0651\u0631\u0647\u0627." })
       ] })
     ] });
   }
-  function ListScreen({ level, kind }) {
+  function ListScreen({ level, subject, kind }) {
     const store2 = useStore();
     const [exportNote, setExportNote] = import_react30.default.useState("");
-    const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
+    const key = `${level.id}/${subject.id}`;
+    const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const when = dateLabel(/* @__PURE__ */ new Date());
     const backTo = `/${kind}/${level.id}`;
     const text = kind === "absences" ? absentMessage(level, data2, when) : kind === "mistakes" ? mistakesMessage(level, data2, when) : marksMessage(level, data2, when);
     const kicker = kind === "absences" ? "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628" : kind === "mistakes" ? "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" : "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637";
     const summary = kind === "absences" ? absentLabel(absentCount(data2)) : kind === "mistakes" ? `${mistakesRanked(data2).length + notMemorisedNames(data2).length} \u062A\u0644\u0627\u0645\u064A\u0630 \xB7 ${mistakesLabel(mistakesTotal(data2))}${notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : ""}` : `${markedStudents(data2)} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637`;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: `/${kind}/${level.id}`, kicker, title: level.name, fact: when }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: `/${kind}`, kicker, title: `${level.name} \xB7 ${subject.name}`, fact: when }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0644\u0627\u0626\u062D\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0627\u0644\u0623\u0633\u0645\u0627\u0621 \u0623\u0648\u0644\u064B\u0627\u060C \u062B\u0645 \u0639\u064F\u062F \u0625\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062D\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-secondary", to: backTo, children: "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u062C\u0644\u0633\u0629" }) })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-        kind === "marks" ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-summary", children: summary }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-summary", children: summary }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: `tut-list-text${kind === "marks" ? " is-table" : ""}`, children: text }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-actions tut-actions-wide", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(qc, { text, label: "\u0646\u0633\u062E \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
@@ -19606,8 +19595,7 @@ ${tableHtml(data2)}
                 return value < 0 ? "\u2014" : `${value}/${max}`;
               })
             })),
-            fileBase: `\u0646\u0642\u0637 ${level.name} ${when}`,
-            text
+            fileBase: `\u0646\u0642\u0637 ${level.name} ${when}`
           };
           const base = window.location.href.split("#")[0];
           const target = `${base}#/export?d=${encodeURIComponent(JSON.stringify(sheet))}`;
@@ -19616,8 +19604,8 @@ ${tableHtml(data2)}
             setExportNote("\u0627\u0644\u0647\u0627\u062A\u0641 \u0645\u0646\u0639 \u0641\u062A\u062D \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u062A\u0635\u062F\u064A\u0631. \u0627\u0633\u062A\u0639\u0645\u0644 \u0646\u0633\u062E \u0627\u0644\u0644\u0627\u0626\u062D\u0629 \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628.");
             return;
           }
-          setExportNote("\u0641\u064F\u062A\u062D\u062A \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u062C\u062F\u0648\u0644: \u0641\u064A\u0647\u0627 \u0632\u0631 \u0646\u0633\u062E \u0627\u0644\u062C\u062F\u0648\u0644 \u0648\u0632\u0631 \u0625\u0631\u0633\u0627\u0644 \u0625\u0644\u0649 \u0648\u0627\u062A\u0633\u0627\u0628.");
-        }, children: "\u0639\u0631\u0636 \u0627\u0644\u062C\u062F\u0648\u0644 \u0644\u0644\u0646\u0633\u062E" }) }) : null,
+          setExportNote("\u0641\u064F\u062A\u062D\u062A \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u062C\u062F\u0648\u0644: \u0641\u064A\u0647\u0627 \u0632\u0631 \u062A\u062D\u0645\u064A\u0644 Word \u0648\u0632\u0631 \u0637\u0628\u0627\u0639\u0629 \u0623\u0648 \u062D\u0641\u0638 PDF.");
+        }, children: "\u062A\u0635\u062F\u064A\u0631 PDF \u0648 Word" }) }) : null,
         exportNote ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: exportNote }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-secondary", to: backTo, children: "\u0631\u062C\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u062C\u0644\u0633\u0629" }) })
       ] })
@@ -19729,48 +19717,269 @@ ${tableHtml(data2)}
       ] })
     ] });
   }
-  function RosterIndex() {
-    const store2 = useStore();
-    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(LevelRow, { level, data: store2.data[level.id] ?? EMPTY_LEVEL, to: `/roster/${level.id}` }, level.id)) })
+  function NeedPick() {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "options" }),
+      "\u0627\u062E\u062A\u064A\u0627\u0631"
+    ] }), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0627\u062E\u062A\u0631 \u0645\u0633\u062A\u0648\u0649 \u0648\u0645\u0627\u062F\u0629 \u0623\u0648\u0644\u064B\u0627", tone: "note", children: "\u0627\u0631\u062C\u0639 \u0625\u0644\u0649 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\u060C \u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0633\u062A\u0648\u0649\u060C \u0648\u0627\u062E\u062A\u0631 \u0627\u0644\u0645\u0627\u062F\u0629." }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-secondary", to: "/", children: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629" }) })
     ] });
   }
-  function RosterScreen({ level }) {
-    const store2 = useStore();
-    const data2 = store2.data[level.id] ?? EMPTY_LEVEL;
-    const commit = (next) => store2.set(level.id, next);
+  function RosterSection({ data: data2, commit }) {
+    const [draft, setDraft] = import_react30.default.useState("");
+    const [editing, setEditing] = import_react30.default.useState(null);
+    const [nameDraft, setNameDraft] = import_react30.default.useState("");
+    const [confirmRemove, setConfirmRemove] = import_react30.default.useState(null);
+    const addNames = () => {
+      const parts = draft.split(/[\n,،;]+/).map((part) => part.trim()).filter(Boolean);
+      if (parts.length === 0) return;
+      commit({
+        id: [...data2.id, ...parts.map(() => newId())],
+        n: [...data2.n, ...parts],
+        a: [...data2.a, ...parts.map(() => 0)],
+        m: [...data2.m, ...parts.map(() => 0)],
+        h: [...data2.h, ...parts.map(() => 0)],
+        e: [...data2.e, ...parts.map(() => data2.mx.map(() => -1))],
+        mx: data2.mx
+      });
+      setDraft("");
+    };
+    const rename = (index, value) => {
+      setEditing(null);
+      const next = value.trim();
+      if (!next || next === data2.n[index]) return;
+      const n = data2.n.slice();
+      n[index] = next;
+      commit({ ...data2, n });
+    };
+    const removeAt = (index) => {
+      setConfirmRemove(null);
+      commit({
+        id: data2.id.filter((_2, at3) => at3 !== index),
+        n: data2.n.filter((_2, at3) => at3 !== index),
+        a: data2.a.filter((_2, at3) => at3 !== index),
+        m: data2.m.filter((_2, at3) => at3 !== index),
+        h: data2.h.filter((_2, at3) => at3 !== index),
+        e: data2.e.filter((_2, at3) => at3 !== index),
+        mx: data2.mx
+      });
+    };
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/roster", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: level.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0625\u0636\u0627\u0641\u0629 \u062A\u0644\u0645\u064A\u0630" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "textarea",
+          {
+            className: "file-field tut-textarea",
+            rows: 2,
+            value: draft,
+            placeholder: "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u0633\u0645 \u0647\u0646\u0627",
+            onChange: (event) => setDraft(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                addNames();
+              }
+            }
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: addNames, children: "\u0625\u0636\u0627\u0641\u0629" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0633\u0645 \u0648\u0627\u062D\u062F \u0623\u0648 \u0642\u0627\u0626\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: \u0643\u0644 \u0627\u0633\u0645 \u0641\u064A \u0633\u0637\u0631 \u0623\u0648 \u0628\u064A\u0646\u0647\u0627 \u0641\u0627\u0635\u0644\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0627\u0633\u0645 \u0644\u062A\u0639\u062F\u064A\u0644\u0647." }),
+      data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-empty", children: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0636\u063A\u0637 \u0625\u0636\u0627\u0641\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-names", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-roster-row", children: [
+        editing === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+          "input",
+          {
+            className: "file-field tut-roster-input",
+            value: nameDraft,
+            autoFocus: true,
+            onChange: (event) => setNameDraft(event.target.value),
+            onBlur: () => rename(index, nameDraft),
+            onKeyDown: (event) => {
+              if (event.key === "Enter") rename(index, nameDraft);
+              if (event.key === "Escape") setEditing(null);
+            }
+          }
+        ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-roster-name", onClick: () => {
+          setEditing(index);
+          setNameDraft(name);
+        }, children: name }),
+        confirmRemove === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-roster-confirm", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini tut-danger", onClick: () => removeAt(index), children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(null), children: "\u0625\u0644\u063A\u0627\u0621" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(index), children: "\u062D\u0630\u0641" })
+      ] }, `${index}-${name}`)) }),
+      confirmRemove !== null ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Zo, { children: [
+        "\u062D\u0630\u0641 ",
+        data2.n[confirmRemove],
+        " \u064A\u0632\u064A\u0644 \u0627\u0633\u0645\u0647 \u0648\u0646\u0642\u0637\u0647 \u0648\u063A\u064A\u0627\u0628\u0647 \u0648\u0623\u062E\u0637\u0627\u0621\u0647 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0645\u0627\u062F\u0629."
+      ] }) : null
+    ] });
+  }
+  function SubjectList({ mode }) {
+    const store2 = useStore();
+    const { level, subjects } = useChosen();
+    const { choose } = useNav();
+    const [draft, setDraft] = import_react30.default.useState("");
+    const [renaming, setRenaming] = import_react30.default.useState(null);
+    const [nameDraft, setNameDraft] = import_react30.default.useState("");
+    const [confirmRemove, setConfirmRemove] = import_react30.default.useState(null);
+    if (!level) {
+      return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u0645\u0648\u0627\u062F", title: "\u0627\u0644\u0645\u0648\u0627\u062F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NeedPick, {})
+      ] });
+    }
+    const add = async () => {
+      const created = await store2.addSubject(level.id, draft);
+      if (created) setDraft("");
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: mode === "roster" ? "/roster" : "/", kicker: mode === "roster" ? "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630" : "\u0627\u0644\u0645\u0648\u0627\u062F", title: level.name }),
+      subjects.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
+        "\u0627\u0644\u0645\u0648\u0627\u062F"
+      ] }), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u0645\u0648\u0627\u062F \u0628\u0639\u062F", tone: "note", children: "\u0623\u0636\u0641 \u0645\u0627\u062F\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649\u060C \u062B\u0645 \u0623\u0636\u0641 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627." }) }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: subjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-level", children: renaming === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+        "input",
+        {
+          className: "file-field tut-roster-input",
+          value: nameDraft,
+          autoFocus: true,
+          onChange: (event) => setNameDraft(event.target.value),
+          onBlur: () => {
+            void store2.renameSubject(level.id, subject.id, nameDraft);
+            setRenaming(null);
+          },
+          onKeyDown: (event) => {
+            if (event.key === "Enter") {
+              void store2.renameSubject(level.id, subject.id, nameDraft);
+              setRenaming(null);
+            }
+          }
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
+          Link,
+          {
+            to: mode === "roster" ? "/roster/list" : "/absences",
+            className: "tut-level-main",
+            onClick: () => choose(level.id, subject.id),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-name", children: subject.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-level-meta", children: studentsLabel((store2.data[`${level.id}/${subject.id}`] || EMPTY_LEVEL).n.length) })
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => {
+          setRenaming(subject.id);
+          setNameDraft(subject.name);
+        }, children: "\u062A\u0639\u062F\u064A\u0644" }),
+        confirmRemove === subject.id ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-roster-confirm", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini tut-danger", onClick: () => {
+            void store2.removeSubject(level.id, subject.id);
+            setConfirmRemove(null);
+          }, children: "\u062A\u0623\u0643\u064A\u062F \u0627\u0644\u062D\u0630\u0641" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(null), children: "\u0625\u0644\u063A\u0627\u0621" })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-mini", onClick: () => setConfirmRemove(subject.id), children: "\u062D\u0630\u0641" })
+      ] }) }, subject.id)) }),
+      confirmRemove ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u062D\u0630\u0641 \u0627\u0644\u0645\u0627\u062F\u0629 \u064A\u0632\u064A\u0644 \u062A\u0644\u0627\u0645\u064A\u0630\u0647\u0627 \u0648\u0646\u0642\u0637\u0647\u0645 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649." }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
+        "\u0625\u0636\u0627\u0641\u0629 \u0645\u0627\u062F\u0629"
+      ] }), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-field-label", children: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u062F\u0629" }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+            "input",
+            {
+              className: "file-field",
+              value: draft,
+              placeholder: "\u0645\u062B\u0627\u0644: \u0627\u0644\u0631\u064A\u0627\u0636\u064A\u0627\u062A",
+              onChange: (event) => setDraft(event.target.value),
+              onKeyDown: (event) => {
+                if (event.key === "Enter") void add();
+              }
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => void add(), children: "\u0625\u0636\u0627\u0641\u0629 \u0645\u0627\u062F\u0629" }) })
+      ] })
+    ] });
+  }
+  function RosterScreen() {
+    const store2 = useStore();
+    const { level, subject } = useChosen();
+    if (!level || !subject) return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NeedPick, {});
+    const key = `${level.id}/${subject.id}`;
+    const data2 = store2.data[key] ?? EMPTY_LEVEL;
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/roster/level", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: `${level.name} \xB7 ${subject.name}` }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Vo, { label: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-glabel", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Icon, { name: "roster" }),
         "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629"
-      ] }), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterSection, { level, data: data2, commit }) })
+      ] }), heading: true, children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterSection, { data: data2, commit: (next) => store2.set(key, next) }) })
     ] });
+  }
+  function RosterIndex() {
+    const store2 = useStore();
+    const { choose } = useNav();
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: "/", kicker: "\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630", title: "\u0625\u0636\u0627\u0641\u0629 / \u062D\u0630\u0641 \u062A\u0644\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-levels", children: LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+        LevelRow,
+        {
+          level,
+          count: (store2.subjects[level.id] || []).length,
+          to: "/roster/level",
+          onOpen: () => choose(level.id)
+        },
+        level.id
+      )) })
+    ] });
+  }
+  function SubjectGate({ kind }) {
+    const { level, subject } = useChosen();
+    if (!level || !subject) return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NeedPick, {});
+    if (kind === "absences") return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AbsenceScreen, { level, subject });
+    if (kind === "mistakes") return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MistakesScreen, { level, subject });
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MarksScreen, { level, subject });
+  }
+  function ListGate({ kind }) {
+    const { level, subject } = useChosen();
+    if (!level || !subject) return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NeedPick, {});
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListScreen, { level, subject, kind });
   }
   function Screens() {
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Routes, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/export", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ExportScreen, {}) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Menu, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/level", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SubjectList, { mode: "work" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/absences", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SubjectGate, { kind: "absences" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/mistakes", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SubjectGate, { kind: "mistakes" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/marks", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SubjectGate, { kind: "marks" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/absences/list", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListGate, { kind: "absences" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/mistakes/list", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListGate, { kind: "mistakes" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/marks/list", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListGate, { kind: "marks" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/roster", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterIndex, {}) }),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/absences/${level.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AbsenceScreen, { level }) }, `a-${level.id}`)),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/absences/${level.id}/list`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListScreen, { level, kind: "absences" }) }, `al-${level.id}`)),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/mistakes/${level.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MistakesScreen, { level }) }, `m-${level.id}`)),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/mistakes/${level.id}/list`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListScreen, { level, kind: "mistakes" }) }, `ml-${level.id}`)),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/marks/${level.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(MarksScreen, { level }) }, `k-${level.id}`)),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/roster/${level.id}`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterScreen, { level }) }, `r-${level.id}`)),
-      LEVELS.map((level) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: `/marks/${level.id}/list`, element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ListScreen, { level, kind: "marks" }) }, `kl-${level.id}`))
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/roster/level", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(SubjectList, { mode: "roster" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Route, { path: "/roster/list", element: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(RosterScreen, {}) })
     ] });
   }
   var FONT_FACES = `@font-face{font-family:'AbdElRady';font-style:normal;font-weight:400;font-display:swap;src:url(${abd_el_rady_regular_default}) format('opentype');}@font-face{font-family:'AbdElRady';font-style:normal;font-weight:700;font-display:swap;src:url(${abd_el_rady_bold_default}) format('opentype');}`;
   function App() {
     const onExport = window.location.hash.indexOf("/export") >= 0;
+    const [selection, setSelection] = import_react30.default.useState({ levelId: "", subjectId: "" });
+    const nav = import_react30.default.useMemo(() => ({
+      selection,
+      choose: (levelId, subjectId = "") => setSelection({ levelId, subjectId })
+    }), [selection]);
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(cu, { lang: "ar", dir: "rtl", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("style", { children: FONT_FACES }),
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(StoreProvider, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(StoreProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(NavContext.Provider, { value: nav, children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Gate, {}),
         onExport ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(StoreStatus, {})
-      ] }),
+      ] }) }),
       onExport ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Jo, { children: "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0634\u062A\u0631\u0643\u0629 \u0641\u064A \u062D\u0633\u0627\u0628 \u0627\u0644\u0645\u0624\u0633\u0633\u0629: \u0643\u0644 \u0647\u0627\u062A\u0641 \u064A\u062F\u062E\u0644 \u0628\u0631\u0645\u0632 \u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u064A\u0631\u0649 \u0646\u0641\u0633 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A." })
     ] });
   }
