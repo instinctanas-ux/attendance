@@ -6286,6 +6286,34 @@ h1 {
     display: contents;
   }
 }
+.tut-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.tut-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  font-size: 15px;
+}
+.tut-search-count {
+  font-size: 12.5px;
+  color: var(--ds-ink-3);
+  white-space: nowrap;
+}
+.tut-search-clear {
+  appearance: none;
+  border: 1px solid var(--tut-line);
+  background: transparent;
+  color: var(--ds-ink-2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 </style>
 </head>
@@ -18914,6 +18942,31 @@ ${tableHtml(data2)}
     return ORDINALS[index] ?? String(index + 1);
   }
   var EMPTY_LEVEL = { id: [], n: [], a: [], m: [], h: [], e: [], mx: [20, 20, 20] };
+  function nameFold(value) {
+    return String(value == null ? "" : value).replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, "").replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647").replace(/\u0624/g, "\u0648").replace(/\u0626/g, "\u064A").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function nameCompare(left, right) {
+    const a = nameFold(left);
+    const b = nameFold(right);
+    const byFolded = a.localeCompare(b, "ar", { numeric: true, sensitivity: "base" });
+    if (byFolded !== 0) return byFolded;
+    return String(left).localeCompare(String(right), "ar", { numeric: true, sensitivity: "base" });
+  }
+  function nameRows(data2, query) {
+    const needle = nameFold(query);
+    return data2.n.map((name, index) => ({ name, index })).filter((row) => !needle || nameFold(row.name).indexOf(needle) >= 0).sort((left, right) => nameCompare(left.name, right.name) || left.index - right.index);
+  }
+  function NameSearch({ value, onChange, shown, total }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-search", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("input", { className: "file-field tut-search-input", type: "search", value, autoComplete: "off", placeholder: "\u0628\u062D\u062B \u0639\u0646 \u062A\u0644\u0645\u064A\u0630 \u0628\u0627\u0644\u0627\u0633\u0645", "aria-label": "\u0628\u062D\u062B \u0639\u0646 \u062A\u0644\u0645\u064A\u0630 \u0628\u0627\u0644\u0627\u0633\u0645", onChange: (event) => onChange(event.target.value) }),
+      value ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tut-search-count", children: [
+        shown,
+        " \u0645\u0646 ",
+        total
+      ] }) : null,
+      value ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-search-clear", onClick: () => onChange(""), children: "\u0645\u0633\u062D" }) : null
+    ] });
+  }
   function newId() {
     return `${Date.now().toString(36).padStart(9, "0")}-${Math.random().toString(36).slice(2, 8)}`;
   }
@@ -18982,7 +19035,7 @@ ${tableHtml(data2)}
     return data2.n.map((name, index) => ({ name, count: data2.h[index] === 1 ? 0 : data2.m[index] ?? 0, index })).filter((row) => row.count > 0).sort((left, right) => right.count - left.count || left.index - right.index).map((row) => ({ name: row.name, count: row.count }));
   }
   function notMemorisedNames(data2) {
-    return data2.n.filter((_2, index) => data2.h[index] === 1);
+    return nameRows(data2, "").filter((row) => data2.h[row.index] === 1).map((row) => row.name);
   }
   function markOf(data2, index, exam) {
     const row = data2.e[index];
@@ -19026,7 +19079,7 @@ ${tableHtml(data2)}
     return Number.isInteger(value) ? String(value) : String(value).replace(".", ",");
   }
   function absentMessage(level, data2, when) {
-    const names = data2.n.filter((_2, index) => data2.a[index] === 1);
+    const names = nameRows(data2, "").filter((row) => data2.a[row.index] === 1).map((row) => row.name);
     const lines = [INSTITUTION, `\u0627\u0644\u0645\u0633\u062A\u0648\u0649: ${level.name}`, `\u0627\u0644\u062A\u0627\u0631\u064A\u062E: ${when}`, ""];
     if (names.length === 0) lines.push("\u0644\u0627 \u0623\u062D\u062F \u063A\u0627\u0626\u0628.");
     else names.forEach((name) => lines.push(`\u2022 ${name}`));
@@ -19053,7 +19106,7 @@ ${tableHtml(data2)}
   var TABLE_LINE_MAX = 44;
   function marksMessage(level, data2, when) {
     const exams = data2.mx;
-    const rows = data2.n.map((name, index) => ({ name, index })).filter((row) => exams.some((_2, exam) => markOf(data2, row.index, exam) >= 0));
+    const rows = nameRows(data2, "").filter((row) => exams.some((_2, exam) => markOf(data2, row.index, exam) >= 0));
     const lines = [
       INSTITUTION,
       `\u0627\u0644\u0645\u0633\u062A\u0648\u0649: ${level.name}`,
@@ -19651,8 +19704,10 @@ ${tableHtml(data2)}
     const key = `${level.id}/${subject.id}`;
     const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const [confirm, setConfirm] = import_react30.default.useState(false);
+    const [query, setQuery] = import_react30.default.useState("");
     const when = dateLabel(/* @__PURE__ */ new Date());
     const absent = absentCount(data2);
+    const rows = nameRows(data2, query);
     const commit = (next) => store2.set(key, next);
     const toggle = (index) => {
       const a = data2.a.slice();
@@ -19667,12 +19722,13 @@ ${tableHtml(data2)}
         " \xB7 ",
         absentLabel(absent)
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NameSearch, { value: query, onChange: setQuery, shown: rows.length, total: data2.n.length }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u062D\u0635\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/absences/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-arows", children: data2.n.map((name, index) => {
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-arows", children: rows.map(({ name, index }) => {
           const isAbsent = data2.a[index] === 1;
           return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
             "button",
@@ -19707,8 +19763,10 @@ ${tableHtml(data2)}
     const key = `${level.id}/${subject.id}`;
     const data2 = store2.data[key] ?? EMPTY_LEVEL;
     const [confirm, setConfirm] = import_react30.default.useState(false);
+    const [query, setQuery] = import_react30.default.useState("");
     const when = dateLabel(/* @__PURE__ */ new Date());
     const flagged = mistakesRanked(data2).length;
+    const rows = nameRows(data2, query);
     const commit = (next) => store2.set(key, next);
     const step = (index, delta) => {
       const m = data2.m.slice();
@@ -19731,12 +19789,13 @@ ${tableHtml(data2)}
         flagged > 0 ? ` \xB7 ${flagged} \u0644\u062F\u064A\u0647\u0645 \u0623\u062E\u0637\u0627\u0621 \xB7 ${mistakesLabel(mistakesTotal(data2))}` : " \xB7 \u0644\u0627 \u0623\u062E\u0637\u0627\u0621",
         notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : ""
       ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NameSearch, { value: query, onChange: setQuery, shown: rows.length, total: data2.n.length }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u062D\u0635\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/mistakes/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-mrows", children: data2.n.map((name, index) => {
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-mrows", children: rows.map(({ name, index }) => {
           const notMemorised = data2.h[index] === 1;
           const count = data2.m[index] ?? 0;
           return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `tut-mrow${notMemorised ? " is-notmem" : ""}`, children: [
@@ -19800,8 +19859,10 @@ ${tableHtml(data2)}
     const [confirmRemove, setConfirmRemove] = import_react30.default.useState(false);
     const [removing, setRemoving] = import_react30.default.useState(null);
     const [resetting, setResetting] = import_react30.default.useState(null);
+    const [query, setQuery] = import_react30.default.useState("");
     const when = dateLabel(/* @__PURE__ */ new Date());
     const marked = markedStudents(data2);
+    const rows = nameRows(data2, query);
     const commit = (next) => store2.set(key, next);
     const exams = data2.mx;
     const setMark = (index, exam, value) => {
@@ -19943,7 +20004,8 @@ ${tableHtml(data2)}
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u0644\u0643\u0644 \u0627\u0645\u062A\u062D\u0627\u0646\u060C \u0648\u064A\u0638\u0647\u0631 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629. \u062D\u0630\u0641 \u0622\u062E\u0631 \u0627\u0645\u062A\u062D\u0627\u0646 \u064A\u0632\u064A\u0644 \u0646\u0642\u0637\u062A\u0647 \u0645\u0646 \u0643\u0644 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630\u060C \u0648\u062A\u0642\u0644\u064A\u0635 \u0627\u0644\u062D\u062F \u0627\u0644\u0623\u0642\u0635\u0649 \u064A\u0642\u0644\u0651\u0635 \u0627\u0644\u0646\u0642\u0637 \u0627\u0644\u062A\u064A \u062A\u0641\u0648\u0642\u0647." })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/marks/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krows", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-krow", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NameSearch, { value: query, onChange: setQuery, shown: rows.length, total: data2.n.length }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krows", children: rows.map(({ name, index }) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-krow", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-krow-name", children: name }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krow-fields", children: exams.map((max, exam) => {
             const value = markOf(data2, index, exam);
@@ -20013,7 +20075,7 @@ ${tableHtml(data2)}
             level: level.name,
             when,
             headers: data2.mx.map((max, exam) => `${examLabel(exam)} (\u0645\u0646 ${max})`),
-            rows: data2.n.map((name, index) => ({
+            rows: nameRows(data2, "").map(({ name, index }) => ({
               name,
               marks: data2.mx.map((max, exam) => {
                 const value = markOf(data2, index, exam);
@@ -20156,6 +20218,8 @@ ${tableHtml(data2)}
     const [editing, setEditing] = import_react30.default.useState(null);
     const [nameDraft, setNameDraft] = import_react30.default.useState("");
     const [confirmRemove, setConfirmRemove] = import_react30.default.useState(null);
+    const [query, setQuery] = import_react30.default.useState("");
+    const rows = nameRows(data2, query);
     const addNames = () => {
       const parts = draft.split(/[\n,،;]+/).map((part) => part.trim()).filter(Boolean);
       if (parts.length === 0) return;
@@ -20212,7 +20276,8 @@ ${tableHtml(data2)}
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: addNames, children: "\u0625\u0636\u0627\u0641\u0629" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Zo, { children: "\u0627\u0633\u0645 \u0648\u0627\u062D\u062F \u0623\u0648 \u0642\u0627\u0626\u0645\u0629 \u0643\u0627\u0645\u0644\u0629: \u0643\u0644 \u0627\u0633\u0645 \u0641\u064A \u0633\u0637\u0631 \u0623\u0648 \u0628\u064A\u0646\u0647\u0627 \u0641\u0627\u0635\u0644\u0629. \u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0627\u0633\u0645 \u0644\u062A\u0639\u062F\u064A\u0644\u0647." }),
-      data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-empty", children: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0636\u063A\u0637 \u0625\u0636\u0627\u0641\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-names", children: data2.n.map((name, index) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-roster-row", children: [
+      data2.n.length === 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NameSearch, { value: query, onChange: setQuery, shown: rows.length, total: data2.n.length }),
+      data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "tut-empty", children: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0628\u0639\u062F. \u0627\u0643\u062A\u0628 \u0627\u0633\u0645\u064B\u0627 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0636\u063A\u0637 \u0625\u0636\u0627\u0641\u0629." }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-names", children: rows.map(({ name, index }) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-roster-row", children: [
         editing === index ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
           "input",
           {
