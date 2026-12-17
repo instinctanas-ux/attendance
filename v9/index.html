@@ -5533,6 +5533,25 @@ body {
 .tut-krow:last-child {
   border-bottom: 0;
 }
+.tut-krow-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tut-krow-head .tut-krow-name {
+  flex: 1;
+  min-width: 0;
+}
+.tut-krow.is-absent .tut-krow-name {
+  color: var(--ds-ink-3);
+}
+.tut-krow.is-absent .tut-kfield-label {
+  opacity: .55;
+}
+.tut-kinput:disabled {
+  opacity: .45;
+  color: var(--ds-ink-3);
+}
 .tut-krow-name {
   font-size: 16px;
   line-height: 24px;
@@ -18964,7 +18983,7 @@ ${tableHtml(data2)}
   function examShort(index) {
     return ORDINALS[index] ?? String(index + 1);
   }
-  var EMPTY_LEVEL = { id: [], n: [], a: [], m: [], h: [], e: [], mx: [20, 20, 20] };
+  var EMPTY_LEVEL = { id: [], n: [], a: [], m: [], h: [], x: [], e: [], mx: [20, 20, 20] };
   function nameFold(value) {
     return String(value == null ? "" : value).replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, "").replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647").replace(/\u0624/g, "\u0648").replace(/\u0626/g, "\u064A").replace(/\s+/g, " ").trim().toLowerCase();
   }
@@ -19020,6 +19039,7 @@ ${tableHtml(data2)}
     const a = [];
     const m = [];
     const h2 = [];
+    const x2 = [];
     const e2 = [];
     names.forEach((entry, index) => {
       if (typeof entry !== "string") return;
@@ -19032,6 +19052,7 @@ ${tableHtml(data2)}
       a.push(flag(raw.a, index));
       m.push(Number.isFinite(count) && count > 0 ? Math.min(99, count) : 0);
       h2.push(flag(raw.h, index));
+      x2.push(flag(raw.x, index));
       const row = [];
       for (let exam = 0; exam < examCount; exam += 1) {
         let mark = -1;
@@ -19046,7 +19067,7 @@ ${tableHtml(data2)}
       }
       e2.push(row);
     });
-    return { id: id2, n, a, m, h: h2, e: e2, mx };
+    return { id: id2, n, a, m, h: h2, x: x2, e: e2, mx };
   }
   function absentCount(data2) {
     return data2.a.reduce((sum, value) => sum + (value ? 1 : 0), 0);
@@ -19068,8 +19089,14 @@ ${tableHtml(data2)}
     const value = Array.isArray(row) ? row[exam] : -1;
     return typeof value === "number" ? value : -1;
   }
+  function markAbsent(data2, index) {
+    return Array.isArray(data2.x) && data2.x[index] === 1;
+  }
+  function marksAbsentCount(data2) {
+    return (Array.isArray(data2.x) ? data2.x : []).reduce((sum, value) => sum + (value ? 1 : 0), 0);
+  }
   function markedStudents(data2) {
-    return data2.e.filter((row) => Array.isArray(row) && row.some((value) => value >= 0)).length;
+    return data2.e.filter((row, index) => Array.isArray(row) && row.some((value) => value >= 0) && !markAbsent(data2, index)).length;
   }
   var WEEKDAYS = ["\u0627\u0644\u0623\u062D\u062F", "\u0627\u0644\u0627\u062B\u0646\u064A\u0646", "\u0627\u0644\u062B\u0644\u0627\u062B\u0627\u0621", "\u0627\u0644\u0623\u0631\u0628\u0639\u0627\u0621", "\u0627\u0644\u062E\u0645\u064A\u0633", "\u0627\u0644\u062C\u0645\u0639\u0629", "\u0627\u0644\u0633\u0628\u062A"];
   var MONTHS = ["\u064A\u0646\u0627\u064A\u0631", "\u0641\u0628\u0631\u0627\u064A\u0631", "\u0645\u0627\u0631\u0633", "\u0623\u0628\u0631\u064A\u0644", "\u0645\u0627\u064A", "\u064A\u0648\u0646\u064A\u0648", "\u064A\u0648\u0644\u064A\u0648\u0632", "\u063A\u0634\u062A", "\u0634\u062A\u0646\u0628\u0631", "\u0623\u0643\u062A\u0648\u0628\u0631", "\u0646\u0648\u0646\u0628\u0631", "\u062F\u062C\u0646\u0628\u0631"];
@@ -19132,12 +19159,12 @@ ${tableHtml(data2)}
   var TABLE_LINE_MAX = 44;
   function marksMessage(level, data2, when) {
     const exams = data2.mx;
-    const rows = data2.n.map((name, index) => ({ name, index })).filter((row) => exams.some((_2, exam) => markOf(data2, row.index, exam) >= 0));
+    const rows = data2.n.map((name, index) => ({ name, index })).filter((row) => !markAbsent(data2, row.index) && exams.some((_2, exam) => markOf(data2, row.index, exam) >= 0));
     const lines = [
       INSTITUTION,
       `\u0627\u0644\u0645\u0633\u062A\u0648\u0649: ${level.name}`,
       `\u0627\u0644\u062A\u0627\u0631\u064A\u062E: ${when}`,
-      `\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629: ${rows.length}`
+      `\u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0627\u0644\u0644\u0627\u0626\u062D\u0629: ${rows.length}${marksAbsentCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0636\u0631: ${marksAbsentCount(data2)}` : ""}`
     ];
     if (rows.length === 0) {
       lines.push("", "\u0644\u0627 \u0646\u0642\u0637 \u0645\u0633\u062C\u0644\u0629.");
@@ -19322,7 +19349,7 @@ ${tableHtml(data2)}
         const marks = v2 && v2.marks && v2.marks[level.id] && v2.marks[level.id][subject.id] || {};
         const saved = v2 && v2.exams && v2.exams[level.id] ? v2.exams[level.id][subject.id] : void 0;
         const mx = Array.isArray(saved) && saved.length >= 1 ? saved.slice(0, 12).map((value) => Number(value) > 0 ? Number(value) : 20) : [20, 20, 20];
-        const next = { id: [], n: [], a: [], m: [], h: [], e: [], mx };
+        const next = { id: [], n: [], a: [], m: [], h: [], x: [], e: [], mx };
         Object.keys(students).sort().forEach((sid) => {
           const student = students[sid] || {};
           const row = mx.map((max, exam) => {
@@ -19334,6 +19361,7 @@ ${tableHtml(data2)}
           next.a.push(Number(student.a) === 1 ? 1 : 0);
           next.m.push(Math.max(0, Math.min(99, Math.floor(Number(student.m) || 0))));
           next.h.push(Number(student.h) === 1 ? 1 : 0);
+          next.x.push(Number(student.x) === 1 ? 1 : 0);
           next.e.push(row);
         });
         data2[`${level.id}/${subject.id}`] = next;
@@ -19351,7 +19379,8 @@ ${tableHtml(data2)}
         name: after.n[index],
         a: after.a[index],
         m: after.m[index],
-        h: after.h[index]
+        h: after.h[index],
+        x: (Array.isArray(after.x) && after.x[index] === 1 ? 1 : 0)
       };
       if (was === void 0) {
         jobs.push(call(`${V2}/students/${levelId}/${sid}`, "PUT", student));
@@ -19362,7 +19391,7 @@ ${tableHtml(data2)}
         if (Object.keys(marks).length > 0) jobs.push(call(`${V2}/marks/${levelId}/${sid}`, "PUT", marks));
         return;
       }
-      const changed = after.n[index] !== before.n[was] || after.a[index] !== before.a[was] || after.m[index] !== before.m[was] || after.h[index] !== before.h[was];
+      const changed = after.n[index] !== before.n[was] || after.a[index] !== before.a[was] || after.m[index] !== before.m[was] || after.h[index] !== before.h[was] || ((Array.isArray(after.x) ? after.x[index] : 0) || 0) !== ((Array.isArray(before.x) ? before.x[was] : 0) || 0);
       if (changed) jobs.push(call(`${V2}/students/${levelId}/${sid}`, "PUT", student));
       after.e[index].forEach((mark, exam) => {
         const old = before.e[was] ? before.e[was][exam] : -1;
@@ -19905,6 +19934,11 @@ ${tableHtml(data2)}
       const e2 = data2.e.map((row, at3) => at3 === index ? row.map((mark, slot) => slot === exam ? value : mark) : row);
       commit({ ...data2, e: e2 });
     };
+    const toggleMarkAbsent = (index) => {
+      const x2 = data2.n.map((_2, at3) => markAbsent(data2, at3) ? 1 : 0);
+      x2[index] = x2[index] ? 0 : 1;
+      commit({ ...data2, x: x2 });
+    };
     const setMax = (exam, max) => {
       commit({
         ...data2,
@@ -19953,7 +19987,8 @@ ${tableHtml(data2)}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         " \xB7 ",
-        marked > 0 ? `${marked} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637` : "\u0644\u0627 \u0646\u0642\u0637 \u0645\u0633\u062C\u0644\u0629"
+        marked > 0 ? `${marked} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637` : "\u0644\u0627 \u0646\u0642\u0637 \u0645\u0633\u062C\u0644\u0629",
+        marksAbsentCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0636\u0631: ${marksAbsentCount(data2)}` : ""
       ] }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0646\u0642\u0637", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629." }),
@@ -20041,8 +20076,13 @@ ${tableHtml(data2)}
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/marks/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NameSearch, { value: query, onChange: setQuery, sorted, onToggleSort: () => setSorted(!sorted), shown: rows.length, total: data2.n.length }),
-        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krows", children: rows.map(({ name, index }) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-krow", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-krow-name", children: name }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krows", children: rows.map(({ name, index }) => {
+          const absent = markAbsent(data2, index);
+          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `tut-krow${absent ? " is-absent" : ""}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-krow-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-krow-name", children: name }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-chip", "aria-pressed": absent, "aria-label": `\u0644\u0645 \u064A\u062D\u0636\u0631 ${name}`, onClick: () => toggleMarkAbsent(index), children: "\u0644\u0645 \u064A\u062D\u0636\u0631" })
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-krow-fields", children: exams.map((max, exam) => {
             const value = markOf(data2, index, exam);
             return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("label", { className: "tut-kfield", children: [
@@ -20060,7 +20100,8 @@ ${tableHtml(data2)}
                   autoComplete: "off",
                   placeholder: "\u2014",
                   "aria-label": `${examLabel(exam)} \u0644\u0640 ${name}`,
-                  value: value < 0 ? "" : String(value),
+                  disabled: absent,
+                  value: absent || value < 0 ? "" : String(value),
                   onChange: (event) => {
                     const digits = event.target.value.replace(/[^0-9]/g, "").slice(0, 2);
                     if (digits === "") {
@@ -20075,7 +20116,8 @@ ${tableHtml(data2)}
               )
             ] }, exam);
           }) })
-        ] }, `${index}-${name}`)) })
+          ] }, `${index}-${name}`);
+        }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions" }),
@@ -20092,7 +20134,7 @@ ${tableHtml(data2)}
     const backTo = `/${kind}/${level.id}`;
     const text = kind === "absences" ? absentMessage(level, data2, when) : kind === "mistakes" ? mistakesMessage(level, data2, when) : marksMessage(level, data2, when);
     const kicker = kind === "absences" ? "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u063A\u064A\u0627\u0628" : kind === "mistakes" ? "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" : "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0646\u0642\u0637";
-    const summary = kind === "absences" ? absentLabel(absentCount(data2)) : kind === "mistakes" ? `${mistakesRanked(data2).length + notMemorisedNames(data2).length} \u062A\u0644\u0627\u0645\u064A\u0630 \xB7 ${mistakesLabel(mistakesTotal(data2))}${notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : ""}` : `${markedStudents(data2)} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637`;
+    const summary = kind === "absences" ? absentLabel(absentCount(data2)) : kind === "mistakes" ? `${mistakesRanked(data2).length + notMemorisedNames(data2).length} \u062A\u0644\u0627\u0645\u064A\u0630 \xB7 ${mistakesLabel(mistakesTotal(data2))}${notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : ""}` : `${markedStudents(data2)} \u0644\u062F\u064A\u0647\u0645 \u0646\u0642\u0637${marksAbsentCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0636\u0631: ${marksAbsentCount(data2)}` : ""}`;
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AppBar, { backTo: `/${kind}`, kicker, title: `${level.name} \xB7 ${subject.name}`, fact: when }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u0644\u0627\u0626\u062D\u0629", children: [
@@ -20111,7 +20153,7 @@ ${tableHtml(data2)}
             level: level.name,
             when,
             headers: data2.mx.map((max, exam) => `${examLabel(exam)} (\u0645\u0646 ${max})`),
-            rows: data2.n.map((name, index) => ({
+            rows: data2.n.map((name, index) => ({ name, index })).filter((row) => !markAbsent(data2, row.index)).map(({ name, index }) => ({
               name,
               marks: data2.mx.map((max, exam) => {
                 const value = markOf(data2, index, exam);
@@ -20265,6 +20307,7 @@ ${tableHtml(data2)}
         a: [...data2.a, ...parts.map(() => 0)],
         m: [...data2.m, ...parts.map(() => 0)],
         h: [...data2.h, ...parts.map(() => 0)],
+        x: [...(Array.isArray(data2.x) ? data2.x : []), ...parts.map(() => 0)],
         e: [...data2.e, ...parts.map(() => data2.mx.map(() => -1))],
         mx: data2.mx
       });
@@ -20286,6 +20329,7 @@ ${tableHtml(data2)}
         a: data2.a.filter((_2, at3) => at3 !== index),
         m: data2.m.filter((_2, at3) => at3 !== index),
         h: data2.h.filter((_2, at3) => at3 !== index),
+        x: (Array.isArray(data2.x) ? data2.x : []).filter((_2, at3) => at3 !== index),
         e: data2.e.filter((_2, at3) => at3 !== index),
         mx: data2.mx
       });
