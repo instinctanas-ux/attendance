@@ -5386,6 +5386,19 @@ body {
   font-weight: 500;
   cursor: pointer;
 }
+.tut-mrow-chips {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+.tut-mrow.is-absent .tut-mrow-name {
+  color: var(--ds-ink-3);
+}
+.tut-chip:disabled {
+  opacity: .45;
+  cursor: default;
+}
 .tut-chip:hover {
   background: var(--ds-hover);
 }
@@ -19073,16 +19086,16 @@ ${tableHtml(data2)}
     return data2.a.reduce((sum, value) => sum + (value ? 1 : 0), 0);
   }
   function mistakesTotal(data2) {
-    return data2.m.reduce((sum, value) => sum + value, 0);
+    return data2.m.reduce((sum, value, index) => sum + (markAbsent(data2, index) ? 0 : value), 0);
   }
   function notMemorisedCount(data2) {
-    return data2.h.reduce((sum, value) => sum + (value ? 1 : 0), 0);
+    return data2.h.reduce((sum, value, index) => sum + (value && !markAbsent(data2, index) ? 1 : 0), 0);
   }
   function mistakesRanked(data2) {
-    return data2.n.map((name, index) => ({ name, count: data2.h[index] === 1 ? 0 : data2.m[index] ?? 0, index })).filter((row) => row.count > 0).sort((left, right) => right.count - left.count || left.index - right.index).map((row) => ({ name: row.name, count: row.count }));
+    return data2.n.map((name, index) => ({ name, count: data2.h[index] === 1 ? 0 : data2.m[index] ?? 0, index })).filter((row) => row.count > 0 && !markAbsent(data2, row.index)).sort((left, right) => right.count - left.count || left.index - right.index).map((row) => ({ name: row.name, count: row.count }));
   }
   function notMemorisedNames(data2) {
-    return data2.n.filter((_2, index) => data2.h[index] === 1);
+    return data2.n.filter((_2, index) => data2.h[index] === 1 && !markAbsent(data2, index));
   }
   function markOf(data2, index, exam) {
     const row = data2.e[index];
@@ -19838,6 +19851,11 @@ ${tableHtml(data2)}
       m[index] = next < 0 ? 0 : next > 99 ? 99 : next;
       commit({ ...data2, m });
     };
+    const toggleMarkAbsent = (index) => {
+      const x2 = data2.n.map((_2, at3) => markAbsent(data2, at3) ? 1 : 0);
+      x2[index] = x2[index] ? 0 : 1;
+      commit({ ...data2, x: x2 });
+    };
     const toggleNotMemorised = (index) => {
       const h2 = data2.h.slice();
       const m = data2.m.slice();
@@ -19851,7 +19869,8 @@ ${tableHtml(data2)}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "tut-summary", children: [
         studentsLabel(data2.n.length),
         flagged > 0 ? ` \xB7 ${flagged} \u0644\u062F\u064A\u0647\u0645 \u0623\u062E\u0637\u0627\u0621 \xB7 ${mistakesLabel(mistakesTotal(data2))}` : " \xB7 \u0644\u0627 \u0623\u062E\u0637\u0627\u0621",
-        notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : ""
+        notMemorisedCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0641\u0638: ${notMemorisedCount(data2)}` : "",
+        marksAbsentCount(data2) > 0 ? ` \xB7 \u0644\u0645 \u064A\u062D\u0636\u0631: ${marksAbsentCount(data2)}` : ""
       ] }),
       data2.n.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u0627\u0644\u062D\u0635\u0629", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Go, { title: "\u0644\u0627 \u062A\u0644\u0627\u0645\u064A\u0630 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0648\u0649", tone: "note", children: "\u0623\u0636\u0641 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u062A\u0644\u0627\u0645\u064A\u0630 \u0645\u0631\u0629 \u0648\u0627\u062D\u062F\u0629\u060C \u0648\u062A\u0628\u0642\u0649 \u0645\u062D\u0641\u0648\u0638\u0629 \u0641\u064A \u0627\u0644\u062D\u0635\u0635 \u0627\u0644\u0642\u0627\u062F\u0645\u0629." }),
@@ -19860,42 +19879,57 @@ ${tableHtml(data2)}
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-foot", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Link, { className: "tut-primary", to: "/mistakes/list", children: "\u0644\u0627\u0626\u062D\u0629 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NameSearch, { value: query, onChange: setQuery, sorted, onToggleSort: () => setSorted(!sorted), shown: rows.length, total: data2.n.length }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-mrows", children: rows.map(({ name, index }) => {
+          const absent = markAbsent(data2, index);
           const notMemorised = data2.h[index] === 1;
-          const count = data2.m[index] ?? 0;
-          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `tut-mrow${notMemorised ? " is-notmem" : ""}`, children: [
+          const count = absent ? 0 : data2.m[index] ?? 0;
+          return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `tut-mrow${notMemorised ? " is-notmem" : ""}${absent ? " is-absent" : ""}`, children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-mrow-head", children: [
               /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tut-mrow-name", children: name }),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-                "button",
-                {
-                  type: "button",
-                  className: "tut-chip",
-                  "aria-pressed": notMemorised,
-                  onClick: () => toggleNotMemorised(index),
-                  children: "\u0644\u0645 \u064A\u062D\u0641\u0638"
-                }
-              )
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "tut-mrow-chips", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "tut-chip",
+                    "aria-pressed": notMemorised,
+                    disabled: absent,
+                    onClick: () => toggleNotMemorised(index),
+                    children: "\u0644\u0645 \u064A\u062D\u0641\u0638"
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+                  "button",
+                  {
+                    type: "button",
+                    className: "tut-chip",
+                    "aria-pressed": absent,
+                    "aria-label": `\u0644\u0645 \u064A\u062D\u0636\u0631 ${name}`,
+                    onClick: () => toggleMarkAbsent(index),
+                    children: "\u0644\u0645 \u064A\u062D\u0636\u0631"
+                  }
+                )
+              ] })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `tut-stepper${notMemorised ? " is-off" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: `tut-stepper${notMemorised || absent ? " is-off" : ""}`, children: [
               /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
                 "button",
                 {
                   type: "button",
                   className: "tut-step",
                   "aria-label": `\u0625\u0646\u0642\u0627\u0635 \u0623\u062E\u0637\u0627\u0621 ${name}`,
-                  disabled: notMemorised || count === 0,
+                  disabled: absent || notMemorised || count === 0,
                   onClick: () => step(index, -1),
                   children: "\u2212"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: `tut-count${count > 0 && !notMemorised ? " is-on" : ""}`, children: notMemorised ? "\u0644\u0645 \u064A\u062D\u0641\u0638" : count }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: `tut-count${count > 0 && !notMemorised && !absent ? " is-on" : ""}`, children: absent ? "\u0644\u0645 \u064A\u062D\u0636\u0631" : notMemorised ? "\u0644\u0645 \u064A\u062D\u0641\u0638" : count }),
               /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
                 "button",
                 {
                   type: "button",
                   className: "tut-step",
                   "aria-label": `\u0625\u0636\u0627\u0641\u0629 \u062E\u0637\u0623 \u0644\u0640 ${name}`,
-                  disabled: notMemorised,
+                  disabled: absent || notMemorised,
                   onClick: () => step(index, 1),
                   children: "+"
                 }
@@ -19907,7 +19941,7 @@ ${tableHtml(data2)}
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Vo, { label: "\u062E\u064A\u0627\u0631\u0627\u062A", children: [
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "tut-actions", children: confirm ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary tut-danger", onClick: () => {
-            commit({ ...data2, m: data2.n.map(() => 0), h: data2.n.map(() => 0) });
+            commit({ ...data2, m: data2.n.map(() => 0), h: data2.n.map(() => 0), x: data2.n.map(() => 0) });
             setConfirm(false);
           }, children: "\u062A\u0623\u0643\u064A\u062F: \u062A\u0635\u0641\u064A\u0631 \u0627\u0644\u0623\u062E\u0637\u0627\u0621" }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "tut-secondary", onClick: () => setConfirm(false), children: "\u0625\u0644\u063A\u0627\u0621" })
