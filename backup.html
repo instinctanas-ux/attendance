@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفتر المؤسسة — النسخ الاحتياطي والاسترجاع</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#202020;color:#fff;margin:0;padding:24px;line-height:1.7}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{color:#fecd00;font-size:1.5rem}
+  section{background:#2b2b2b;border-radius:12px;padding:20px;margin:16px 0}
+  button{background:#fecd00;color:#202020;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.5;cursor:wait}
+  button.danger{background:#e5484d;color:#fff}
+  a{color:#fecd00}
+  #status{white-space:pre-wrap;background:#1a1a1a;border-radius:8px;padding:12px;min-height:3em}
+  input[type=file]{display:block;margin:12px 0;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>دفتر المؤسسة — النسخ الاحتياطي والاسترجاع</h1>
+  <p id="status">جارٍ التحقق من الجلسة…</p>
+
+  <section>
+    <h2>نسخة احتياطية</h2>
+    <p>تحميل نسخة كاملة من بيانات المؤسسة (التلاميذ، الغياب، النقط) في ملف JSON.</p>
+    <button id="downloadBtn" type="button">تحميل نسخة احتياطية</button>
+  </section>
+
+  <section>
+    <h2>استرجاع</h2>
+    <p>اختر ملف نسخة احتياطية سابق لاسترجاع البيانات. سيتم استبدال البيانات الحالية بالكامل.</p>
+    <input id="restoreFile" type="file" accept=".json,application/json">
+    <button id="restoreBtn" type="button" class="danger">استرجاع</button>
+  </section>
+</div>
+<script>
+"use strict";
+var API_KEY = "AIzaSyDUto--RjbZrvSG9nYlzs5mWTMaxi7MKI4";
+var DB_URL = "https://institut-ibrahim-talgout-default-rtdb.europe-west1.firebasedatabase.app/institution/v2.json";
+var SESSION_KEY = "tut.session.v1";
+var statusEl = document.getElementById("status");
+var downloadBtn = document.getElementById("downloadBtn");
+var restoreBtn = document.getElementById("restoreBtn");
+var restoreFile = document.getElementById("restoreFile");
+
+function setStatus(msg) { statusEl.textContent = msg; }
+
+function countEntries(obj) {
+  if (!obj || typeof obj !== "object") return 0;
+  return Object.keys(obj).length;
+}
+
+function summarize(data) {
+  if (!data || typeof data !== "object") return "لا توجد بيانات.";
+  var levels = {};
+  ["subjects", "students", "marks", "exams"].forEach(function (k) {
+    if (data[k] && typeof data[k] === "object") {
+      Object.keys(data[k]).forEach(function (lvl) { levels[lvl] = true; });
+    }
+  });
+  var students = 0, subjects = 0;
+  if (data.students) Object.keys(data.students).forEach(function (lvl) {
+    var perSubject = data.students[lvl] || {};
+    Object.keys(perSubject).forEach(function (sub) { students += countEntries(perSubject[sub]); });
+  });
+  if (data.subjects) Object.keys(data.subjects).forEach(function (lvl) {
+    subjects += countEntries(data.subjects[lvl]);
+  });
+  return "المستويات: " + Object.keys(levels).length +
+         " | المواد: " + subjects +
+         " | سجلات التلاميذ: " + students;
+}
+
+async function getIdToken() {
+  var refreshToken = null;
+  try { refreshToken = window.localStorage.getItem(SESSION_KEY); } catch (e) {}
+  if (!refreshToken) return null;
+  var res = await fetch("https://securetoken.googleapis.com/v1/token?key=" + encodeURIComponent(API_KEY), {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(refreshToken)
+  });
+  if (!res.ok) throw new Error("تعذّر تجديد الجلسة (" + res.status + "). افتح التطبيق وسجّل الدخول من جديد.");
+  var body = await res.json();
+  if (!body.id_token) throw new Error("تعذّر تجديد الجلسة. افتح التطبيق وسجّل الدخول من جديد.");
+  return body.id_token;
+}
+
+async function fetchData(idToken) {
+  var res = await fetch(DB_URL + "?auth=" + encodeURIComponent(idToken));
+  if (!res.ok) throw new Error("تعذّر جلب البيانات (" + res.status + ").");
+  return res.json();
+}
+
+function todayName() {
+  var d = new Date();
+  function pad(n) { return String(n).padStart(2, "0"); }
+  return "dafter-backup-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".json";
+}
+
+async function downloadBackup() {
+  downloadBtn.disabled = true;
+  try {
+    setStatus("جارٍ جلب البيانات…");
+    var idToken = await getIdToken();
+    if (!idToken) { showNoSession(); return; }
+    var data = await fetchData(idToken);
+    var payload = {
+      app: "دفتر المؤسسة",
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = todayName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    setStatus("تم تحميل النسخة الاحتياطية: " + a.download + "\n" + summarize(data));
+  } catch (err) {
+    setStatus("خطأ: " + err.message);
+  } finally {
+    downloadBtn.disabled = false;
+  }
+}
+
+async function restoreBackup() {
+  var file = restoreFile.files && restoreFile.files[0];
+  if (!file) { setStatus("اختر ملف النسخة الاحتياطية أولاً."); return; }
+  var parsed;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch (e) {
+    setStatus("خطأ: الملف ليس JSON صالحاً.");
+    return;
+  }
+  var data = (parsed && typeof parsed === "object" && "data" in parsed) ? parsed.data : parsed;
+  if (!data || typeof data !== "object") { setStatus("خطأ: لا توجد بيانات في الملف."); return; }
+  var when = parsed && parsed.exportedAt ? ("\nتاريخ النسخة: " + parsed.exportedAt) : "";
+  if (!confirm("استرجاع هذه النسخة سيستبدل جميع البيانات الحالية." + when + "\n" + summarize(data) + "\n\nهل أنت متأكد؟")) return;
+  restoreBtn.disabled = true;
+  try {
+    setStatus("جارٍ الاسترجاع…");
+    var idToken = await getIdToken();
+    if (!idToken) { showNoSession(); return; }
+    var res = await fetch(DB_URL + "?auth=" + encodeURIComponent(idToken), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error("تعذّر الاسترجاع (" + res.status + ").");
+    setStatus("تم الاسترجاع بنجاح.\n" + summarize(data));
+  } catch (err) {
+    setStatus("خطأ: " + err.message);
+  } finally {
+    restoreBtn.disabled = false;
+  }
+}
+
+function showNoSession() {
+  statusEl.innerHTML = "لا توجد جلسة مسجّلة. افتح التطبيق وسجّل الدخول أولاً، ثم ارجع إلى هذه الصفحة: " +
+    '<a href="./v9/">فتح دفتر المؤسسة</a>';
+}
+
+downloadBtn.addEventListener("click", downloadBackup);
+restoreBtn.addEventListener("click", restoreBackup);
+
+(async function init() {
+  var refreshToken = null;
+  try { refreshToken = window.localStorage.getItem(SESSION_KEY); } catch (e) {}
+  if (!refreshToken) { showNoSession(); return; }
+  try {
+    setStatus("جارٍ التحقق من الجلسة وجلب ملخص البيانات…");
+    var idToken = await getIdToken();
+    if (!idToken) { showNoSession(); return; }
+    var data = await fetchData(idToken);
+    setStatus("الجلسة صالحة.\n" + summarize(data));
+    if (new URLSearchParams(window.location.search).get("auto") === "1") {
+      await downloadBackup();
+    }
+  } catch (err) {
+    setStatus("خطأ: " + err.message);
+  }
+})();
+</script>
+</body>
+</html>
